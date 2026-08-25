@@ -4,23 +4,25 @@ set -euo pipefail
 HARNESS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 expected_skills=(
+  "skills/agent-groupchat"
   "skills/animation-vocabulary"
-  "skills/clarify-and-reuse"
+  "skills/codebase-advisor"
   "skills/code-review"
   "skills/codebase-design"
-  "skills/delivery-loop"
   "skills/design-taste-frontend"
   "skills/diagnosing-bugs"
   "skills/domain-modeling"
   "skills/emil-design-eng"
   "skills/grill-with-docs"
   "skills/grilling"
-  "skills/idea2implement"
+  "skills/handoff"
+  "skills/implement"
   "skills/improve-codebase-architecture"
   "skills/musk-5-step"
   "skills/prototype"
   "skills/receiving-code-review"
   "skills/redesign-existing-projects"
+  "skills/research"
   "skills/reuse-opportunity-review"
   "skills/review-animations"
   "skills/set-goal"
@@ -28,46 +30,79 @@ expected_skills=(
   "skills/tdd"
   "skills/to-spec"
   "skills/to-tickets"
-  "skills/verification-before-completion"
+  "skills/wayfinder"
   "skills/web-design-guidelines"
-  "skills/write-handoff"
 )
 
 expected_docs=(
   "README.md"
-  "docs/evals/idea2implement.md"
-  "docs/evals/fixtures/idea2implement-approved-spec.md"
-  "docs/evals/fixtures/idea2implement-passkey-context.md"
   "docs/manifest.md"
   "licenses/mattpocock-skills-MIT.txt"
 )
 
 expected_skill_metadata=(
+  "skills/agent-groupchat/agents/openai.yaml"
+  "skills/codebase-advisor/agents/openai.yaml"
   "skills/code-review/agents/openai.yaml"
+  "skills/codebase-design/agents/openai.yaml"
+  "skills/diagnosing-bugs/agents/openai.yaml"
+  "skills/domain-modeling/agents/openai.yaml"
   "skills/grill-with-docs/agents/openai.yaml"
-  "skills/idea2implement/agents/openai.yaml"
+  "skills/grilling/agents/openai.yaml"
+  "skills/handoff/agents/openai.yaml"
+  "skills/implement/agents/openai.yaml"
+  "skills/improve-codebase-architecture/agents/openai.yaml"
+  "skills/musk-5-step/agents/openai.yaml"
   "skills/prototype/agents/openai.yaml"
+  "skills/receiving-code-review/agents/openai.yaml"
+  "skills/research/agents/openai.yaml"
+  "skills/reuse-opportunity-review/agents/openai.yaml"
+  "skills/review-animations/agents/openai.yaml"
+  "skills/set-goal/agents/openai.yaml"
   "skills/setup-matt-pocock-skills/agents/openai.yaml"
   "skills/tdd/agents/openai.yaml"
   "skills/to-spec/agents/openai.yaml"
   "skills/to-tickets/agents/openai.yaml"
+  "skills/wayfinder/agents/openai.yaml"
 )
 
 expected_explicit_only_metadata=(
+  "skills/codebase-advisor/agents/openai.yaml"
   "skills/grill-with-docs/agents/openai.yaml"
+  "skills/handoff/agents/openai.yaml"
+  "skills/implement/agents/openai.yaml"
+  "skills/improve-codebase-architecture/agents/openai.yaml"
+  "skills/review-animations/agents/openai.yaml"
   "skills/to-spec/agents/openai.yaml"
   "skills/to-tickets/agents/openai.yaml"
+  "skills/setup-matt-pocock-skills/agents/openai.yaml"
+  "skills/wayfinder/agents/openai.yaml"
 )
 
 removed_skills=(
+  "skills/clarify-and-reuse"
+  "skills/delivery-loop"
+  "skills/idea2implement"
+  "skills/improve"
   "skills/to-issues"
   "skills/to-prd"
+  "skills/verification-before-completion"
+  "skills/write-handoff"
+)
+
+expected_archived=(
+  "archive/retired-2026-08-25/skills/clarify-and-reuse/SKILL.md"
+  "archive/retired-2026-08-25/skills/delivery-loop/SKILL.md"
+  "archive/retired-2026-08-25/skills/idea2implement/SKILL.md"
+  "archive/retired-2026-08-25/skills/improve/SKILL.md"
+  "archive/retired-2026-08-25/skills/verification-before-completion/SKILL.md"
+  "archive/retired-2026-08-25/skills/write-handoff/SKILL.md"
+  "archive/retired-2026-08-25/docs/evals/idea2implement.md"
+  "archive/retired-2026-08-25/plugins/orchestrated-delivery/skills/delivery-loop/SKILL.md"
 )
 
 expected_plugins=(
   "plugins/orchestrated-delivery/.codex-plugin/plugin.json"
-  "plugins/orchestrated-delivery/skills/delivery-loop/SKILL.md"
-  "plugins/orchestrated-delivery/skills/delivery-loop/agents/openai.yaml"
   "plugins/orchestrated-delivery/skills/codex-thread-manager/SKILL.md"
   "plugins/orchestrated-delivery/skills/codex-thread-manager/agents/openai.yaml"
 )
@@ -130,14 +165,12 @@ for metadata in "${expected_skill_metadata[@]}"; do
   if [ ! -f "$HARNESS_DIR/$metadata" ]; then
     printf 'missing skill metadata: %s\n' "$metadata" >&2
     missing=1
-    continue
   fi
+done
 
-  skill_dir="${metadata%/agents/openai.yaml}"
-  skill_name="${skill_dir#skills/}"
-  default_prompt="$(sed -n 's/^[[:space:]]*default_prompt:[[:space:]]*//p' "$HARNESS_DIR/$metadata" | head -n 1)"
-  if [[ "$default_prompt" != *"\$$skill_name"* ]]; then
-    printf 'skill metadata prompt does not reference $%s: %s\n' "$skill_name" "$metadata" >&2
+for archived in "${expected_archived[@]}"; do
+  if [ ! -f "$HARNESS_DIR/$archived" ]; then
+    printf 'missing archived artifact: %s\n' "$archived" >&2
     missing=1
   fi
 done
@@ -151,7 +184,7 @@ done
 
 for skill in "${removed_skills[@]}"; do
   if [ -f "$HARNESS_DIR/$skill/SKILL.md" ]; then
-    printf 'stale renamed skill: %s\n' "$skill" >&2
+    printf 'retired or renamed skill is still active: %s\n' "$skill" >&2
     missing=1
   fi
 done

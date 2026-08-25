@@ -1,4 +1,3 @@
 interface:
   display_name: "Codebase Design"
-  short_description: "Design deep, testable modules"
-  default_prompt: "Use $codebase-design to design a deep, testable module interface."
+  short_description: "Vocabulary for deep-module design"

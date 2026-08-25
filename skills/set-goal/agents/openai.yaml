@@ -1,4 +1,4 @@
 interface:
   display_name: "Set Goal"
-  short_description: "Define clear goals and done conditions"
-  default_prompt: "Use $set-goal to turn this objective into a clear goal with done conditions and scope."
+  short_description: "Define focused goals with priority guardrails"
+  default_prompt: "Use $set-goal to define this objective with clear completion conditions, scope, and focus."

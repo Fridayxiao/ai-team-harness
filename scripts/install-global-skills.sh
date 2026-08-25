@@ -3,8 +3,33 @@ set -euo pipefail
 
 HARNESS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILLS_HOME="${SKILLS_HOME:-$HOME/.agents/skills}"
+SKILLS_ARCHIVE_HOME="${SKILLS_ARCHIVE_HOME:-$(dirname "$SKILLS_HOME")/skills-archive}"
 
 mkdir -p "$SKILLS_HOME"
+
+retired_skills=(
+  "clarify-and-reuse"
+  "delivery-loop"
+  "idea2implement"
+  "improve"
+  "verification-before-completion"
+  "write-handoff"
+)
+
+archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-08-25"
+for skill_name in "${retired_skills[@]}"; do
+  target="$SKILLS_HOME/$skill_name"
+  [ -e "$target" ] || [ -L "$target" ] || continue
+
+  mkdir -p "$archive_root"
+  archived_target="$archive_root/$skill_name"
+  if [ -e "$archived_target" ] || [ -L "$archived_target" ]; then
+    archived_target="$archive_root/$skill_name-$(date +%Y%m%d-%H%M%S)"
+  fi
+
+  mv "$target" "$archived_target"
+  printf 'archived %s -> %s\n' "$skill_name" "$archived_target"
+done
 
 count=0
 for skill_dir in "$HARNESS_DIR/skills"/*; do

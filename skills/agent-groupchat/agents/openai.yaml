@@ -1,0 +1,7 @@
+# OpenAI Codex agent interface metadata.
+# This file is consumed by Codex for agent discovery and display.
+# Other runtimes (Gemini, Claude) use different discovery mechanisms.
+interface:
+  display_name: "Agent Group Chat"
+  short_description: "Shared append-only board so concurrent coding agents can coordinate"
+  default_prompt: "Use $agent-groupchat to set up a shared board for this parallel work: init with the goal, write the charter roster, then print a brief for each agent terminal."

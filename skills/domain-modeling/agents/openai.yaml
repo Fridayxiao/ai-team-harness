@@ -1,4 +1,3 @@
 interface:
   display_name: "Domain Modeling"
-  short_description: "Sharpen project domain language"
-  default_prompt: "Use $domain-modeling to sharpen this project domain model."
+  short_description: "Build and sharpen a domain model"

@@ -1,125 +1,70 @@
 ---
 name: set-goal
-description: Define, refine, and set explicit Codex goals. Use when the user asks to create, set, update, clarify, structure, inspect, complete, or block a goal, especially with /goal, goal tooling, target outcomes, done conditions, scope, constraints, completion evidence, completion rules, or blocked/complete status decisions.
+description: Define, refine, inspect, set, complete, or block Codex goals with explicit outcomes, done conditions, scope, and focus.
 ---
 
 # Set Goal
 
-## Purpose
+Turn the user's intent into the current thread's intended outcome, not a plan, task list, or transcript.
 
-Turn a user's intent into a clear, bounded goal before creating or changing goal state.
-
-A goal is not a plan, task list, PRD, test plan, or raw transcript. A goal is the current thread's intended outcome.
-
-## Goal Model
-
-Use this structure by default:
+## Goal Format
 
 ```markdown
 Goal:
-[One concrete target outcome sentence.]
+[One concrete target outcome.]
 
 Done Conditions:
-- [Observable condition 1]
-- [Observable condition 2]
-- [Observable condition 3]
+- [Most important observable condition]
+- [Next observable condition]
 
 Scope:
 - In:
 - Out:
 - Constraints:
 - Context:
+
+Focus:
+- Core: [The result without which the goal has failed.]
+- Secondary: [Supporting work that must not displace Core.]
+- Deprioritize: [In-scope work not worth attention during this goal.]
+- Self-Review: Before each new work slice and after material evidence or a stalled attempt, choose the shortest credible path to Core or a genuine Core blocker; defer lower-value work.
 ```
 
-Treat `Goal`, `Done Conditions`, and `Scope` as the required parts. `Done Conditions` are the requirements that define when the goal is complete; they are not verification steps.
+All four sections are required. `Done Conditions` define completion; they are not verification steps. Store the complete approved draft in the goal.
 
-## Quality Bar
+## Drafting Rules
 
-Before setting a goal, ensure the draft is clear, explicit, and good enough to guide execution.
+- State one target outcome, not an activity.
+- Make `Done Conditions` observable and order them by importance. Exclude commands, validation steps, and human-only or subjective checks.
+- Make `Core` the single most important result and align it with the highest-priority done conditions. A required condition cannot be `Deprioritize`.
+- Distinguish essential work from work that is merely in scope. Pursue `Secondary` only when it unblocks Core or after Core is secured.
+- Include implementation details only when they are real constraints.
+- Do not invent requirements or hide ambiguity behind words such as "better" or "works". Ask only when the missing information would change the goal.
 
-- Define `Goal` as the target outcome to achieve, not the activity to perform.
-- Define `Done Conditions` as observable states that must be true when the work is finished.
-- Define `Scope` as what is in, what is out, what constraints apply, and what context matters.
-- Keep one primary outcome per goal.
-- Exclude implementation steps unless they are true constraints.
-- Do not put commands, test steps, human-only checks, or evidence collection inside the goal content.
-- Do not include human-only, subjective, or user-acceptance checks as ordinary `Done Conditions`.
-- Avoid vague words like "better", "works", "optimized", or "normal" unless the goal defines how to judge them.
-- Do not invent requirements, constraints, context, commands, checks, or evidence. Use `None known` or `Not applicable` only when that is accurate; ask the user when missing information would change the goal.
+## Set or Revise
 
-## Creation Gate
+Only mutate goal state when the user explicitly asks or a higher-priority instruction requires it.
 
-Do not create or update a goal unless the goal includes:
+1. Read the current goal when one may exist.
+2. Draft or refine the full goal. Present it and get explicit user approval.
+3. If no unfinished goal exists, create the goal with the exact approved Markdown, even when the tool exposes only one objective field. Check the stored result; missing sections or an unexpected summary mean setup failed.
+4. Current goal tools cannot replace an unfinished goal's objective. If the approved text differs from the active goal, do not retry creation or misuse completion/blocking status. Explain that a user-controlled transition must make the active goal non-active before creating the replacement.
 
-- A concrete target outcome in `Goal`.
-- Observable `Done Conditions` that define completion without listing validation steps.
-- `Scope` that defines in-scope work, out-of-scope work, constraints, and relevant context.
-- Explicit user approval after presenting the drafted goal.
-- The actual goal content to be stored matches the approved draft, including `Goal`, `Done Conditions`, and `Scope`.
+## Stay Focused
 
-## Workflow
+Before each meaningful work slice, after material new evidence, and after a stalled attempt, check:
 
-1. Identify the user's intended outcome.
-2. If goal state may already exist, read the current goal before drafting changes.
-3. If an active unfinished goal exists, surface it and ask how to proceed unless the user or tool instruction already defines the transition.
-4. Draft the goal using the Goal Model.
-5. Check whether `Goal`, `Done Conditions`, and `Scope` are all specific and actionable.
-6. If any required part is missing or vague, ask the smallest necessary clarifying question, or propose a tightened draft for user confirmation.
-7. Present the drafted goal to the user and ask for explicit approval before creating or updating goal state.
-8. If the user explicitly approves and the Creation Gate is satisfied, use the available goal tool to create or update the goal with the approved draft as the stored goal content.
-9. After creating or updating the goal, check the stored goal returned by the tool. If it is missing approved sections or has been reduced to a one-sentence summary, treat that as a failed goal setup and report the mismatch instead of claiming the goal was set correctly.
+- What is the most important unfinished part of `Core`?
+- Does the next action advance it or remove a genuine blocker?
+- Is there a shorter, higher-leverage path whose value better matches its cost?
 
-## Completion Gate
+If two consecutive attempts on the same subproblem produce neither Core progress nor material new evidence, do not repeat the same kind of attempt a third time. Defer it if it does not block Core. If it does, reduce the problem, change strategy, tighten the feedback loop, or report the precise blocker.
 
-Do not mark a goal complete merely because implementation work is finished.
+Keep this review outcome-oriented. Communicate only consequential direction changes, scope decisions, or blockers; do not expose private chain-of-thought.
 
-Before marking a goal complete:
+## Complete or Block
 
-1. Read the stored goal.
-2. Extract every `Done Condition`.
-3. Produce concrete completion evidence for each condition using agent-accessible artifacts: command output, tests, builds, type checks, lint results, files, logs, browser automation, API responses, database queries, screenshots, or equivalent observable evidence.
-4. If any `Done Condition` cannot be checked by the agent, do not mark complete. Report the work as ready for review or ask for the missing external confirmation.
-5. If any condition fails, is skipped, is assumed, or lacks evidence, do not mark complete.
-6. Mark complete only when every `Done Condition` has concrete evidence, or when the user explicitly changes the goal to remove or replace an unverifiable condition.
-
-## Goal Tool Rules
-
-Use goal tooling only when the user explicitly asks to set, create, inspect, complete, or block a goal, or when higher-priority instructions require it.
-
-- Call the current-goal/read tool first when goal state may already exist.
-- Create or update a goal only after the goal text is clear enough to guide work and only after the user has approved the drafted goal.
-- Store the full user-approved draft in the actual goal. Do not replace it with only the `Goal` line, a summary, or a shorter paraphrase unless the user explicitly approved that shorter text.
-- If the goal tool exposes only a single `objective` string field, put the full approved Markdown goal draft in that field.
-- Before calling the goal tool with `status: complete`, apply the Completion Gate and report the evidence for each `Done Condition`.
-- Do not use "user can verify later" or "external confirmation pending" as completion evidence. If user confirmation is required, leave the goal active and report ready for review.
-- Mark a goal `blocked` only when the same blocking condition has repeated for at least three consecutive goal turns and meaningful progress is impossible without user input or an external state change.
-- When reporting a completed budgeted goal, include the final token and time usage if the goal tool returns it.
-
-## Examples
-
-Vague:
-
-```markdown
-Goal:
-Make login better.
-```
-
-Better:
-
-```markdown
-Goal:
-Fix the Safari login submit failure so valid users can sign in without changing the existing authentication API contract.
-
-Done Conditions:
-- Valid Safari login reaches the authenticated state.
-- Existing login API request and response contract remain unchanged.
-- Existing login regression coverage still passes.
-
-Scope:
-- In: Login form submission behavior on Safari.
-- Out: Registration, logout, permissions, or authentication architecture changes.
-- Constraints: Use the existing authentication flow.
-- Context: User reports that clicking submit does not complete login in Safari.
-```
-
-If the user says "set a goal to improve performance", ask for the target surface and observable done conditions before creating the goal.
+- Before completion, read the stored goal and produce concrete evidence for every `Done Condition`.
+- If any condition fails, is skipped, assumed, or cannot be verified by the agent, leave the goal active and report what is missing. User review is not completion evidence.
+- Mark complete only when every condition in the stored goal is evidenced.
+- Mark blocked only when the goal tool's blocking requirements are satisfied and progress requires user input or external state change.

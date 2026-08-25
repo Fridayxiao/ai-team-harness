@@ -1,29 +1,27 @@
 ---
 name: to-spec
-description: Turn the current conversation into a spec and publish it to the project issue tracker — no interview, just synthesis of what you've already discussed.
+description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
 ---
 
-# To Spec
+This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Turn the current conversation context and codebase understanding into a spec (sometimes called a PRD). Synthesize what is already known; this skill is not an interview.
-
-The issue tracker and workflow label vocabulary should already be configured. Run `$setup-matt-pocock-skills` if they are not.
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you have not already. Use the project's domain glossary vocabulary throughout the spec, and respect ADRs in the area you are touching.
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-2. Sketch the seams at which the feature will be tested. Prefer existing seams to new ones and use the highest seam possible. If new seams are needed, propose them at the highest point you can. Fewer seams are better; one seam is ideal when it still gives meaningful coverage.
+2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-   Confirm with the user that the seams match their expectations.
+Check with the user that these seams match their expectations.
 
-3. Write the spec with the template below, publish it to the configured issue tracker, and apply the configured `ready-for-agent` workflow label. No additional state transition is required.
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
 
 ## Problem Statement
 
-The problem the user is facing, from the user's perspective.
+The problem that the user is facing, from the user's perspective.
 
 ## Solution
 
@@ -31,39 +29,46 @@ The solution to the problem, from the user's perspective.
 
 ## User Stories
 
-A thorough, numbered list of user stories. Use this format:
+A LONG, numbered list of user stories. Each user story should be in the format of:
 
-1. As an <actor>, I want a <feature>, so that <benefit>.
+1. As an <actor>, I want a <feature>, so that <benefit>
 
-Cover the meaningful user-visible behavior without inventing scope that the conversation did not establish.
+<user-story-example>
+1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
+</user-story-example>
+
+This list of user stories should be extremely extensive and cover all aspects of the feature.
 
 ## Implementation Decisions
 
-The implementation decisions already made, including whichever are relevant:
+A list of implementation decisions that were made. This can include:
 
-- Modules and interfaces to build or modify
-- Technical clarifications
+- The modules that will be built/modified
+- The interfaces of those modules that will be modified
+- Technical clarifications from the developer
 - Architectural decisions
 - Schema changes
 - API contracts
 - Specific interactions
 
-Avoid specific file paths or code snippets because they go stale quickly. Exception: when a prototype produced a state machine, reducer, schema, or type shape that captures a decision more precisely than prose, include only the decision-rich excerpt and identify it as prototype-derived.
+Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+
+Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 
 ## Testing Decisions
 
-Include:
+A list of testing decisions that were made. Include:
 
-- The agreed public seams and behavior-level tests
-- The modules covered at those seams
-- Similar tests already present in the codebase
+- A description of what makes a good test (only test external behavior, not implementation details)
+- Which modules will be tested
+- Prior art for the tests (i.e. similar types of tests in the codebase)
 
 ## Out of Scope
 
-The work explicitly outside this spec.
+A description of the things that are out of scope for this spec.
 
 ## Further Notes
 
-Any remaining context needed to implement or review the work.
+Any further notes about the feature.
 
 </spec-template>
