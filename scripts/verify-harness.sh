@@ -9,6 +9,7 @@ expected_skills=(
   "skills/codebase-advisor"
   "skills/code-review"
   "skills/codebase-design"
+  "skills/consultation-brief"
   "skills/design-taste-frontend"
   "skills/diagnosing-bugs"
   "skills/domain-modeling"
@@ -18,14 +19,15 @@ expected_skills=(
   "skills/handoff"
   "skills/implement"
   "skills/improve-codebase-architecture"
-  "skills/musk-5-step"
   "skills/prototype"
+  "skills/pr-readiness"
   "skills/receiving-code-review"
   "skills/redesign-existing-projects"
   "skills/research"
   "skills/reuse-opportunity-review"
   "skills/review-animations"
   "skills/set-goal"
+  "skills/show-me"
   "skills/setup-matt-pocock-skills"
   "skills/tdd"
   "skills/to-spec"
@@ -38,6 +40,7 @@ expected_docs=(
   "README.md"
   "docs/manifest.md"
   "licenses/mattpocock-skills-MIT.txt"
+  "licenses/humanlayer-skills-LICENSE.txt"
 )
 
 expected_skill_metadata=(
@@ -52,7 +55,6 @@ expected_skill_metadata=(
   "skills/handoff/agents/openai.yaml"
   "skills/implement/agents/openai.yaml"
   "skills/improve-codebase-architecture/agents/openai.yaml"
-  "skills/musk-5-step/agents/openai.yaml"
   "skills/prototype/agents/openai.yaml"
   "skills/receiving-code-review/agents/openai.yaml"
   "skills/research/agents/openai.yaml"
@@ -80,6 +82,7 @@ expected_explicit_only_metadata=(
 )
 
 removed_skills=(
+  "skills/musk-5-step"
   "skills/clarify-and-reuse"
   "skills/delivery-loop"
   "skills/idea2implement"
@@ -91,6 +94,7 @@ removed_skills=(
 )
 
 expected_archived=(
+  "archive/retired-2026-09-04/skills/musk-5-step/SKILL.md"
   "archive/retired-2026-08-25/skills/clarify-and-reuse/SKILL.md"
   "archive/retired-2026-08-25/skills/delivery-loop/SKILL.md"
   "archive/retired-2026-08-25/skills/idea2implement/SKILL.md"
@@ -115,7 +119,6 @@ expected_agents=(
   "agents/docs-researcher.toml"
   "agents/product-designer.toml"
   "agents/security-auditor.toml"
-  "agents/test-engineer.toml"
 )
 
 missing=0

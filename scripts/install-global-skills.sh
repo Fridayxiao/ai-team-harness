@@ -12,12 +12,16 @@ retired_skills=(
   "delivery-loop"
   "idea2implement"
   "improve"
+  "musk-5-step"
   "verification-before-completion"
   "write-handoff"
 )
 
-archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-08-25"
 for skill_name in "${retired_skills[@]}"; do
+  archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-08-25"
+  if [ "$skill_name" = "musk-5-step" ]; then
+    archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-09-04"
+  fi
   target="$SKILLS_HOME/$skill_name"
   [ -e "$target" ] || [ -L "$target" ] || continue
 

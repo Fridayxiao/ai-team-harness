@@ -1,6 +1,6 @@
 # Harness Manifest
 
-Date captured: 2026-08-25
+Date captured: 2026-09-04
 
 ## Local Source Snapshots
 
@@ -8,12 +8,13 @@ These harness copies originate from local user-level sources or retained local b
 
 | Skill | Source Path |
 |---|---|
-| `agent-groupchat` | Authored in this harness on 2026-08-14; append-only shared board (`scripts/groupchat.sh`) for concurrently running coding agents. |
+| `agent-groupchat` | Authored in this harness on 2026-08-14. Simplified on 2026-09-05 to messages, advisory file claims, and optional rendered snapshots. Removed Git operations, code-state tracking, cursors, and polling; new completions reference an exact claim and match its owner. Historical task-only completions remain readable with owner/order scoping. |
 | `animation-vocabulary` | `/Users/david/.agents/skills/animation-vocabulary` |
+| `consultation-brief` | Authored locally on 2026-09-04, translated into English and copied into this harness. Installed at `/Users/david/.agents/skills/consultation-brief`; the identical `.codex/skills` copy was removed to avoid duplication. Prepares consultation materials only; output follows the user's language. |
 | `codebase-advisor` | Derived from the archived `improve`; renamed, made explicit-only, and bounded away from Matt's architecture-only `improve-codebase-architecture`. |
 | `design-taste-frontend` | `/Users/david/.agents/skills/design-taste-frontend` |
 | `emil-design-eng` | `/Users/david/.agents/skills/emil-design-eng` |
-| `musk-5-step` | `/Users/david/.agents/skills/musk-5-step` |
+| `pr-readiness` | Authored for this harness on 2026-09-04; installed at `/Users/david/.agents/skills/pr-readiness`. The identical `.codex/skills` copy was removed to avoid duplication. Performs scoped pre-PR review and cleanup; complements the upstream `code-review` reporting workflow without depending on it. The global trigger is documented in README. |
 | `redesign-existing-projects` | `/Users/david/.agents/skills/redesign-existing-projects` |
 | `reuse-opportunity-review` | `/Users/david/.agents/skills/reuse-opportunity-review` |
 | `review-animations` | `/Users/david/.agents/skills/review-animations` |
@@ -25,7 +26,8 @@ These harness copies originate from local user-level sources or retained local b
 Upstream repository: [`mattpocock/skills`](https://github.com/mattpocock/skills)
 
 - Branch: `main`
-- Commit: [`6654f6b60cd9d5be8b54c6fafe44346dabeb3b76`](https://github.com/mattpocock/skills/commit/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76)
+- Commit: [`3cca18b368ae95cdbdebbff572ccafa662551015`](https://github.com/mattpocock/skills/commit/3cca18b368ae95cdbdebbff572ccafa662551015)
+- Rechecked on 2026-09-04: upstream changes since the previous snapshot affect only its developer linking script and `CLAUDE.md`; selected skill contents are unchanged.
 - License: MIT; retained at `licenses/mattpocock-skills-MIT.txt`
 
 | Harness Skill | Upstream Path | Sync Status |
@@ -65,6 +67,8 @@ No aliases are retained. Keeping both names would duplicate trigger surfaces and
 
 ## Archived Workflow Skills
 
+`musk-5-step` is preserved under `archive/retired-2026-09-04/skills/`. Its mandatory five-stage workflow and fixed outputs add process overhead; requirement questioning and simplification are covered by Matt's skills and repository instructions.
+
 The following former active skills and supporting artifacts are preserved under `archive/retired-2026-08-25/` and excluded from installation:
 
 | Archived Item | Reason |
@@ -79,6 +83,13 @@ The following former active skills and supporting artifacts are preserved under 
 | `plugins/orchestrated-delivery/skills/delivery-loop` | Retired plugin copy; the active plugin retains only `codex-thread-manager`. |
 
 ## Other Retained Upstream Skills
+
+Updated on 2026-09-04:
+
+- `emil-design-eng` and `review-animations`: [emilkowalski/skills](https://github.com/emilkowalski/skills) at `d23d7f8`. Skill bodies and supporting standards match upstream, including its Base UI examples. `review-animations` retains local explicit-only Codex metadata and omits upstream's Claude-only `disable-model-invocation` frontmatter.
+- `receiving-code-review`: [obra/superpowers](https://github.com/obra/superpowers) at `b36e082`. Body matches upstream; local UI metadata is retained.
+
+`show-me` is an exact copy of `plugins/show-me/skills/show-me` from [humanlayer/skills](https://github.com/humanlayer/skills) at commit `3c2629142c5d437428269b1b722b08c0b87f574d`. The upstream license is retained at `licenses/humanlayer-skills-LICENSE.txt`. It has no supporting files or package dependencies; it chooses concise visual formats for explaining the current topic.
 
 | Skill | Source Path |
 |---|---|
@@ -101,7 +112,6 @@ The following former active skills and supporting artifacts are preserved under 
 | `docs-researcher` | `agents/docs-researcher.toml` |
 | `product-designer` | `agents/product-designer.toml` |
 | `security-auditor` | `agents/security-auditor.toml` |
-| `test-engineer` | `agents/test-engineer.toml` |
 
 ## Portability Notes
 

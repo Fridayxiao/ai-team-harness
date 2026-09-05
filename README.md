@@ -6,7 +6,7 @@ Portable harness for sharing David's custom skills, selected upstream skills, Co
 
 - `skills/`: portable skill copies in a flat namespace.
 - `archive/`: retired local skills and their supporting artifacts; excluded from installation.
-- `agents/`: the 8 Codex sub-agent TOML files.
+- `agents/`: the 7 Codex sub-agent TOML files.
 - `plugins/`: portable Codex plugins that bundle related skills and metadata.
 - `docs/manifest.md`: exact source lineage, upstream snapshot, and adaptation notes.
 - `licenses/`: third-party license notices for adapted skill sources.
@@ -20,19 +20,21 @@ Portable harness for sharing David's custom skills, selected upstream skills, Co
 - `agent-groupchat`
 - `animation-vocabulary`
 - `codebase-advisor`
+- `consultation-brief` — prepares self-contained questions and evidence for another model or expert; does not send materials or invoke models.
 - `design-taste-frontend`
 - `emil-design-eng`
-- `musk-5-step`
+- `pr-readiness` — reviews and refines a candidate PR for unnecessary code, misleading tests, awkward APIs, realistic usage, and coherent commits.
 - `receiving-code-review`
 - `redesign-existing-projects`
 - `reuse-opportunity-review`
 - `review-animations`
 - `set-goal`
+- `show-me` — concise visual explanations using diagrams, trees, diffs, or focused HTML; copied from HumanLayer.
 - `web-design-guidelines`
 
 ### Matt Pocock upstream skills
 
-The following skills are copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) `main` at commit [`6654f6b60cd9d5be8b54c6fafe44346dabeb3b76`](https://github.com/mattpocock/skills/commit/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76):
+The following skills are copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) `main` at commit [`3cca18b368ae95cdbdebbff572ccafa662551015`](https://github.com/mattpocock/skills/commit/3cca18b368ae95cdbdebbff572ccafa662551015):
 
 - `code-review`
 - `codebase-design`
@@ -59,6 +61,8 @@ See [docs/manifest.md](docs/manifest.md) for per-skill provenance and [the MIT n
 
 The local workflow skills `delivery-loop`, `idea2implement`, `improve`, `write-handoff`, `clarify-and-reuse`, and `verification-before-completion` were retired on 2026-08-25 because their responsibilities overlap Matt's composable engineering flow or repository-level instructions. They remain under `archive/retired-2026-08-25/` for reference and are not installed. The distinct broad-audit capability from `improve` was restored under the explicit-only, non-conflicting name `codebase-advisor`.
 
+`musk-5-step` was archived under `archive/retired-2026-09-04/` because its mandatory workflow overlaps requirement questioning and simplification already covered by Matt's skills and repository instructions.
+
 Cloudflare-published skills that may exist under `~/.codex/skills` are intentionally excluded.
 
 ## Plugins
@@ -76,7 +80,6 @@ The `agents/` directory contains:
 - `docs-researcher`
 - `product-designer`
 - `security-auditor`
-- `test-engineer`
 
 ## Install
 
@@ -86,6 +89,8 @@ From this directory:
 ./scripts/verify-harness.sh
 ./scripts/install-global-skills.sh
 ```
+
+For the group chat's claim and message behavior, run `bash tests/test-groupchat.sh`. It uses disposable local boards, not installed skills or a remote repository.
 
 By default, the install script copies every skill to:
 
@@ -102,3 +107,7 @@ SKILLS_HOME="$HOME/.codex/skills" ./scripts/install-global-skills.sh
 The installer copies files rather than creating symlinks, so installed skills keep working if the harness moves. It archives known retired skills outside the discovery root under `~/.agents/skills-archive/`, replaces an existing active target skill with the current harness copy, and skips directories without a `SKILL.md`. Override that sibling archive location with `SKILLS_ARCHIVE_HOME` when needed.
 
 Plugins remain source bundles under `plugins/`; install or refresh them through Codex plugin tooling from the cloned path.
+
+To require the PR refinement pass, add this instruction to your global or project `AGENTS.md` (the installer does not edit it):
+
+> Before preparing or opening a PR, use the `pr-readiness` skill to review and refine the changes.
