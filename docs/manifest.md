@@ -101,6 +101,8 @@ Updated on 2026-09-04:
 |---|---|
 | `orchestrated-delivery` | `/Users/david/plugins/orchestrated-delivery`; retained identity, now exposes only `codex-thread-manager`. |
 
+Simplified `codex-thread-manager` on 2026-09-08 to reduce dependence on Codex version details. It retains management responsibilities, authorization, the distinction between user-visible tasks and internal subagents, context handoffs, coordination, and evidence-based acceptance. Operation selection is left to the capabilities and instructions available at execution time; the skill contains no tool names, parameters, API recipes, or personal management-project rules.
+
 ## Agents
 
 | Agent | File |
