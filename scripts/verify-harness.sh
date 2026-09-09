@@ -30,8 +30,12 @@ expected_skills=(
   "skills/show-me"
   "skills/setup-matt-pocock-skills"
   "skills/tdd"
+  "skills/teach"
+  "skills/wait-what"
+  "skills/writing-for-agents"
   "skills/to-spec"
   "skills/to-tickets"
+  "skills/to-questionnaire"
   "skills/wayfinder"
   "skills/web-design-guidelines"
 )
@@ -63,12 +67,19 @@ expected_skill_metadata=(
   "skills/set-goal/agents/openai.yaml"
   "skills/setup-matt-pocock-skills/agents/openai.yaml"
   "skills/tdd/agents/openai.yaml"
+  "skills/teach/agents/openai.yaml"
+  "skills/wait-what/agents/openai.yaml"
+  "skills/writing-for-agents/agents/openai.yaml"
   "skills/to-spec/agents/openai.yaml"
   "skills/to-tickets/agents/openai.yaml"
+  "skills/to-questionnaire/agents/openai.yaml"
   "skills/wayfinder/agents/openai.yaml"
 )
 
 expected_explicit_only_metadata=(
+  "skills/to-questionnaire/agents/openai.yaml"
+  "skills/teach/agents/openai.yaml"
+  "skills/wait-what/agents/openai.yaml"
   "skills/codebase-advisor/agents/openai.yaml"
   "skills/grill-with-docs/agents/openai.yaml"
   "skills/handoff/agents/openai.yaml"

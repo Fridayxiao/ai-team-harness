@@ -21,6 +21,8 @@ These harness copies originate from local user-level sources or retained local b
 | `set-goal` | Local skill strengthened on 2026-08-25 with core-focus review and a stagnation gate for long-running goals; installed to `/Users/david/.agents/skills/set-goal`. |
 | `web-design-guidelines` | `/Users/david/.agents/skills/web-design-guidelines` |
 
+On 2026-09-09, `consultation-brief` adopted recipient framing and focused questions inspired by Matt's `to-questionnaire`. It retains evidence, attempted fixes, counterevidence, and uncertainty for expert judgment. `to-questionnaire` remains the separate workflow for collecting missing information through a fill-in document.
+
 ## Matt Pocock Upstream Skills
 
 Upstream repository: [`mattpocock/skills`](https://github.com/mattpocock/skills)
@@ -45,9 +47,13 @@ Upstream repository: [`mattpocock/skills`](https://github.com/mattpocock/skills)
 | `research` | `skills/engineering/research` | Exact upstream copy; required by the `wayfinder` research ticket flow. |
 | `setup-matt-pocock-skills` | `skills/engineering/setup-matt-pocock-skills` | Upstream copy with Claude-only frontmatter removed, including GitHub, GitLab, and local wayfinding operations. |
 | `tdd` | `skills/engineering/tdd` | Exact upstream copy. |
+| `teach` | `skills/productivity/teach` | Added 2026-09-09; upstream copy with Claude-only frontmatter removed, supporting formats and explicit-only Codex metadata retained. |
 | `to-spec` | `skills/engineering/to-spec` | Upstream copy with Claude-only frontmatter removed. |
 | `to-tickets` | `skills/engineering/to-tickets` | Upstream copy with Claude-only frontmatter removed. |
+| `to-questionnaire` | `skills/productivity/to-questionnaire` | Added 2026-09-09; upstream copy with Claude-only frontmatter removed and explicit-only Codex metadata retained. |
 | `wayfinder` | `skills/engineering/wayfinder` | Upstream copy with Claude-only frontmatter removed. |
+| `wait-what` | `skills/productivity/wait-what` | Added 2026-09-09; upstream copy with Claude-only frontmatter removed and explicit-only Codex metadata retained. |
+| `writing-for-agents` | `skills/productivity/writing-for-agents` | Added 2026-09-09; exact upstream copy with supporting mechanics reference and model-invoked metadata. |
 
 ### Upstream Selection Policy
 

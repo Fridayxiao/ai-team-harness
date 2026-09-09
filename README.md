@@ -2,6 +2,8 @@
 
 Portable harness for sharing David's custom skills, selected upstream skills, Codex plugins, and one Codex sub-agent team across machines and projects.
 
+The engineering workflow and selected productivity skills come from [Matt Pocock's skills repository](https://github.com/mattpocock/skills). Credit for those skills belongs to Matt and the upstream contributors. This harness includes a selected subset alongside local skills; see the catalog below and [source manifest](docs/manifest.md) for provenance and compatibility changes.
+
 ## Contents
 
 - `skills/`: portable skill copies in a flat namespace.
@@ -49,9 +51,13 @@ The following skills are copied from [`mattpocock/skills`](https://github.com/ma
 - `research`
 - `setup-matt-pocock-skills`
 - `tdd`
+- `teach`
 - `to-spec`
 - `to-tickets`
+- `to-questionnaire`
 - `wayfinder`
+- `wait-what`
+- `writing-for-agents`
 
 These directories preserve the upstream skill body, supporting resources, `agents/openai.yaml`, and invocation policies without local semantic rewrites. For Codex validation, Claude-only `disable-model-invocation` and `argument-hint` frontmatter keys are removed; explicit-only behavior remains defined by the upstream `agents/openai.yaml`. No other upstream content is changed.
 

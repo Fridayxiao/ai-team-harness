@@ -15,7 +15,9 @@ Do not trigger after a fixed number of failures. An ordinary error or a knowledg
 
 ## Build the brief
 
-Use the existing conversation, relevant files, and investigation results first. Make only targeted checks needed to fill important gaps; preparing a brief should not restart the entire investigation. Mark unavailable material as missing. Ask the user only when missing information would change the problem definition.
+Identify who the brief is for, what they can be expected to know, and what their answer must enable the user to decide or do. Use the existing context; ask only when a missing detail would change the brief. If no recipient has been chosen, describe the expertise needed without assuming a particular model will solve the problem. Questions that require outside judgment belong in the brief.
+
+Use the existing conversation, relevant files, and investigation results first. Make only targeted checks needed to fill important gaps; preparing a brief should not restart the entire investigation. Mark unavailable material as missing. Adjust terminology and background to the recipient's knowledge.
 
 Choose a structure suited to the problem rather than filling a fixed template. Give the recipient enough information to understand:
 
@@ -23,9 +25,9 @@ Choose a structure suited to the problem rather than filling a fixed template. G
 - The specific problem. For troubleshooting, describe expected versus observed behavior, triggering conditions, and reproducibility. For design consultation, describe the decision, candidate approaches, and meaningful tradeoffs.
 - What has been tried or checked, the results, and which conclusions those results support or contradict. Compress repeated attempts while retaining discriminating evidence and counterevidence.
 - Remaining hypotheses, unknowns, and why outside judgment is needed.
-- The concrete questions to answer and what kind of answer would enable progress. Prioritize questions that determine the next direction rather than simply asking for suggestions.
+- Concrete questions, ordered by their effect on the next decision. Ask one thing per question and state the needed response where it matters: an assessment of a hypothesis, a comparison of options, or a discriminating next check. Make uncertainty and partial answers useful by asking the recipient to state what remains unknown.
 
-Separate observations, inferences, and unknowns. A failed attempt does not automatically rule out a hypothesis; state the conditions and limits of the evidence. Do not present a suspected cause as established or frame a preferred design as the only option. Describe the expertise needed without assuming a particular model will solve the problem.
+Separate observations, inferences, and unknowns. A failed attempt does not automatically rule out a hypothesis; state the conditions and limits of the evidence. Do not present a suspected cause as established or frame a preferred design as the only option.
 
 ## Make it independently usable
 
@@ -39,6 +41,6 @@ Select the smallest sufficient context instead of dumping the entire chat, codeb
 
 Output a complete brief that can be copied as a whole, in the user's language unless they specify otherwise. Open with the help needed, organize the body naturally, and make the questions easy to find. Do not deliver only a template or writing advice, or ask the user to reorganize information already available.
 
-Before delivering, read it from the recipient's perspective: are the goal and constraints understandable, key conclusions supported, facts distinguishable from hypotheses, and requested answers clear? Remove references such as "as above" or "the earlier error" that depend on the conversation.
+Before delivering, read it from the recipient's perspective: are the goal and constraints understandable, key conclusions supported, and facts distinguishable from hypotheses? Check that the questions cover every decision the user needs help with. Remove references such as "as above" or "the earlier error" that depend on the conversation.
 
 This skill ends with the prepared brief. Do not automatically invoke models, send materials, or execute a consultation proposal. State what remains unresolved; delivering consultation materials does not complete the underlying task.
