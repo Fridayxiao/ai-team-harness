@@ -22,6 +22,7 @@ The engineering workflow and selected productivity skills come from [Matt Pocock
 - `agent-groupchat`
 - `animation-vocabulary`
 - `codebase-advisor`
+- `codex` — for Claude Code: delegates implementation, reviews, diagnosis, and research to the Codex CLI with a structured brief and a checkable definition of done; explicit-only for Codex itself.
 - `consultation-brief` — prepares self-contained questions and evidence for another model or expert; does not send materials or invoke models.
 - `design-taste-frontend`
 - `emil-design-eng`
@@ -117,3 +118,7 @@ Plugins remain source bundles under `plugins/`; install or refresh them through 
 To require the PR refinement pass, add this instruction to your global or project `AGENTS.md` (the installer does not edit it):
 
 > Before preparing or opening a PR, use the `pr-readiness` skill to review and refine the changes.
+
+To have Claude Code use Codex in place of fresh subagents, add this to your global `CLAUDE.md` (the installer does not edit it):
+
+> Use Codex through the `codex` skill wherever you would spawn a fresh subagent, including subagents that another skill's steps call for. Keep the Agent tool for forks that need this conversation's context and for claude-code-guide questions about Claude Code itself.

@@ -1,0 +1,59 @@
+#!/bin/sh
+# Run `codex exec` detached from the calling shell so tool timeouts cannot kill it.
+#
+#   codex-run start <prompt-file> [codex exec args...]   -> prints the run dir
+#   codex-run wait <run-dir>                              -> blocks until done, prints result
+#
+# Resume a session by passing `resume <session-id>` as the first exec args:
+#   codex-run start followup.md resume <session-id> -c sandbox_mode='"read-only"'
+# Built-in review with no custom prompt:
+#   codex-run start /dev/null review --uncommitted
+#
+# Run dir contents: prompt.md, last.md (final answer), stderr.log (full transcript),
+# pid, session_id, exit_code (written last; its presence means the run finished).
+set -eu
+
+cmd=${1:?usage: codex-run start <prompt-file> [args...] | codex-run wait <run-dir>}
+shift
+
+case "$cmd" in
+start)
+  prompt=${1:?prompt file required}
+  shift
+  run=$(mktemp -d "${TMPDIR:-/tmp}/codex-run.XXXXXX")
+  cp "$prompt" "$run/prompt.md"
+  # An empty prompt file sends no prompt, which `review --uncommitted/--base/--commit` requires.
+  [ -s "$run/prompt.md" ] && set -- "$@" -
+  # setsid puts Codex in its own session, so killing the caller's process group
+  # (as a tool timeout may do) leaves it running. Perl's POSIX::setsid works on
+  # macOS, which has no setsid command.
+  nohup perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' sh -c '
+    run=$1; shift
+    codex exec "$@" -o "$run/last.md" < "$run/prompt.md" > /dev/null 2> "$run/stderr.log"
+    code=$?
+    grep -m1 "^session id:" "$run/stderr.log" | cut -d" " -f3 > "$run/session_id"
+    echo "$code" > "$run/exit_code"
+  ' _ "$run" "$@" > /dev/null 2>&1 &
+  echo $! > "$run/pid"
+  echo "$run"
+  ;;
+wait)
+  run=${1:?run dir required}
+  while [ ! -f "$run/exit_code" ]; do
+    if ! kill -0 "$(cat "$run/pid")" 2>/dev/null && [ ! -f "$run/exit_code" ]; then
+      echo "codex process is gone without an exit code (killed?); see $run/stderr.log" >&2
+      exit 1
+    fi
+    sleep 10
+  done
+  echo "exit_code: $(cat "$run/exit_code")"
+  echo "session_id: $(cat "$run/session_id")"
+  echo "run_dir: $run"
+  echo "----- final answer"
+  if [ -s "$run/last.md" ]; then cat "$run/last.md"; else echo "(no final answer; tail of stderr.log)"; tail -20 "$run/stderr.log"; fi
+  ;;
+*)
+  echo "unknown command: $cmd" >&2
+  exit 2
+  ;;
+esac
