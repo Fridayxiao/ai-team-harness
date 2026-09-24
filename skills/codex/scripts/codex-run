@@ -9,7 +9,7 @@
 # Built-in review with no custom prompt:
 #   codex-run start /dev/null review --uncommitted
 #
-# Run dir contents: prompt.md, last.md (final answer), stderr.log (full transcript),
+# Run dirs are <repo root>/.codex-runs/<timestamp>-<suffix>/, holding: prompt.md, last.md (final answer), stderr.log (full transcript),
 # pid, session_id, exit_code (written last; its presence means the run finished).
 set -eu
 
@@ -20,7 +20,13 @@ case "$cmd" in
 start)
   prompt=${1:?prompt file required}
   shift
-  run=$(mktemp -d "${TMPDIR:-/tmp}/codex-run.XXXXXX")
+  # Runs live in the project, under the repo root (or the current dir outside a
+  # repo, for --skip-git-repo-check). The `*` .gitignore hides them from git and
+  # from `codex review` without touching the project's own .gitignore.
+  runs="$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.codex-runs"
+  mkdir -p "$runs"
+  [ -f "$runs/.gitignore" ] || echo '*' > "$runs/.gitignore"
+  run=$(mktemp -d "$runs/$(date +%Y%m%d-%H%M%S)-XXXXXX")
   cp "$prompt" "$run/prompt.md"
   # An empty prompt file sends no prompt, which `review --uncommitted/--base/--commit` requires.
   [ -s "$run/prompt.md" ] && set -- "$@" -

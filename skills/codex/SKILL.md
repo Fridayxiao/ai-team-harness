@@ -1,6 +1,6 @@
 ---
 name: codex
-description: For Claude Code only; Codex itself should ignore this skill. Delegate work to the OpenAI Codex CLI as a subagent. Use whenever you would spawn a fresh subagent (including one another skill calls for), for any implementation task larger than a one or two line edit, for a second opinion from a different model (design review, code review before a commit, hard diagnosis), for research, or whenever the user mentions codex.
+description: Delegate work to the Codex CLI as a subagent. Use whenever you would spawn a fresh subagent (including one another skill calls for), for implementation work you choose to hand off, for a second opinion from a different model (design review, code review before a commit, hard diagnosis), for research, or whenever the user mentions codex.
 ---
 
 # Codex as a subagent
@@ -9,7 +9,7 @@ Codex is a separate agent (an OpenAI model) that works in the same repository. Y
 
 ## Roles
 
-- **Implementer.** Hand every implementation task beyond a one or two line edit to Codex. Make those small edits yourself.
+- **Implementer.** Decide case by case whether to hand an implementation task to Codex. Weigh the cost of a brief and a run of a minute or more against the size of the work; small edits are usually faster to make yourself.
 - **Design reviewer.** Design decisions belong to the user and you. Once you have a candidate design, ask Codex (read-only) to critique it and propose alternatives, then bring its advice to the user before the decision is final.
 - **Code reviewer.** Use Codex for the review the user requires before a commit.
 - **Researcher.** Docs, API behaviour, unfamiliar code.
@@ -49,7 +49,7 @@ RUN=$(~/.claude/skills/codex/scripts/codex-run start brief.md -s workspace-write
 
 `wait` blocks until Codex finishes and prints the exit code, session id, and final answer. Run it in the foreground with the maximum Bash timeout when you have nothing else to do, or with `run_in_background` when you want to work in parallel; you are notified when it returns. If the wait itself is cut off, Codex keeps running: call `wait` again. Simple runs take 40 to 90 seconds; real tasks can take much longer.
 
-The run dir holds `prompt.md`, `last.md` (final answer), `stderr.log` (full transcript), `pid`, `session_id`, and `exit_code`. `wait` exits with an error if the process is gone without writing `exit_code`. Work from the final answer. Open `stderr.log` only when the exit code is nonzero, the answer is missing, or you need to see what Codex actually ran. Lines like `failed to refresh available models: request timed out` are harmless noise.
+Each run gets a dir under `.codex-runs/` at the repo root, named by start time; git ignores the whole folder. Earlier runs stay there, so a new session can find their results. The run dir holds `prompt.md`, `last.md` (final answer), `stderr.log` (full transcript), `pid`, `session_id`, and `exit_code`. `wait` exits with an error if the process is gone without writing `exit_code`. Work from the final answer. Open `stderr.log` only when the exit code is nonzero, the answer is missing, or you need to see what Codex actually ran. Lines like `failed to refresh available models: request timed out` are harmless noise.
 
 If `exit_code` is still absent and `stderr.log` has not grown for 20 minutes, Codex may be hung on a dead connection (openai/codex#31376). Tell the user, and stop it with `pkill -f "$RUN/last.md"` if they agree.
 
