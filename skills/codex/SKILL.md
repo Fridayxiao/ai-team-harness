@@ -28,11 +28,13 @@ Before launching, reread the brief as an engineer who has never seen this conver
 
 | Task | Args after `codex exec` |
 |---|---|
-| Design review, diagnosis, research | `-s read-only` |
+| Design review, diagnosis, research | `-s read-only -c web_search='"live"'` |
 | Implementation | `-s workspace-write` |
 | Implementation that needs network (package installs, downloads) | add `-c sandbox_workspace_write.network_access=true` |
-| Review of the current diff with Codex's built-in reviewer | `review --uncommitted` (or `--base <branch>`, `--commit <sha>`), with `/dev/null` as the prompt file |
-| Follow-up in the same session | `resume <session-id> -c sandbox_mode='"<mode>"'` |
+| Review of the current diff with Codex's built-in reviewer | `review --uncommitted` (or `--base <branch>`, `--commit <sha>`) `-c web_search='"live"'`, with `/dev/null` as the prompt file |
+| Follow-up in the same session | `resume <session-id> -c sandbox_mode='"<mode>"'`, plus `-c web_search='"live"'` when the mode is read-only |
+
+Read-only tasks get live web search because Codex's default (`"cached"`) searches only an OpenAI-maintained index, which can be stale for docs and API behaviour. Implementation tasks follow the user config, since live pages can carry injected instructions and those runs can write files.
 
 Always pass `-c model_reasoning_effort='"medium"'`, the user's chosen default; raise it to `"high"` or `"xhigh"` for hard diagnosis or design critique. Pass it explicitly because the effort `codex exec` actually uses has differed from the user config. Codex implements directly in the working tree. Add `--worktree` only when the work must be isolated, for example when you are editing the same files in parallel; its worktree starts from HEAD, so it does not see uncommitted changes, and you must carry its diff back yourself. `resume` has no `-C` and works in the directory it is launched from, so `cd` into the worktree (the `workdir:` line in `stderr.log`) before a follow-up.
 

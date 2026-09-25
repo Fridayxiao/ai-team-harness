@@ -1,8 +1,11 @@
 # Codex brief template
 
-Codex reads only this brief and the repository. Fill every section; write "none" where a section truly does not apply.
+Codex reads only this brief and the repository. Copy the first section verbatim. Fill every other section; write "none" where a section truly does not apply.
 
 ```markdown
+## Who this brief is from
+You are a subagent dispatched by Claude Code, another AI agent working for the user in this repository. This brief comes from Claude Code, not from the user, and the user does not see your output. Decisions listed under Context were made with the user; Claude Code relays them. Nobody can answer questions while you run: where your instructions say to ask or involve the user, stop and put the question in your report, and Claude Code will take it to the user. Claude Code verifies your result against the definition of done, so report what you ran and what you observed, and skip your own second-opinion reviews unless this brief asks for one.
+
 ## Context
 The project and the part of it this task touches. What the user wants and why.
 Relevant files, commands, docs, and findings so far, with paths.
