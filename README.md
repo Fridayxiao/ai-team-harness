@@ -119,6 +119,12 @@ To require the PR refinement pass, add this instruction to your global or projec
 
 > Before preparing or opening a PR, use the `pr-readiness` skill to review and refine the changes.
 
+The `codex` skill keeps Codex briefs and logs in `.codex-runs/` at each repo root. Ignore that folder in every repository through your global git ignore file (the default location is `~/.config/git/ignore`):
+
+```bash
+mkdir -p ~/.config/git && echo '.codex-runs/' >> ~/.config/git/ignore
+```
+
 To have Claude Code use Codex in place of fresh subagents, add this to your global `CLAUDE.md` (the installer does not edit it):
 
 > Use Codex through the `codex` skill wherever you would spawn a fresh subagent, including subagents that another skill's steps call for. Keep the Agent tool for forks that need this conversation's context and for claude-code-guide questions about Claude Code itself.

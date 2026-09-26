@@ -43,11 +43,12 @@ Codex implements directly in the working tree. Add `--worktree` when the work mu
 Keep briefs and logs in `.codex-runs/` at the repo root, named after the task. Run from the repo root:
 
 ```sh
-mkdir -p .codex-runs && { [ -f .codex-runs/.gitignore ] || echo '*' > .codex-runs/.gitignore; }
-codex exec <args> - < .codex-runs/<task>.md 2> .codex-runs/<task>.log
+mkdir -p .codex-runs
+codex exec <args> -c "developer_instructions=$(cat ~/.claude/skills/codex/codex-instructions.md)" \
+  - < .codex-runs/<task>.md 2> .codex-runs/<task>.log
 ```
 
-stdout carries only Codex's final answer; the transcript goes to the log. Use the Bash tool's `run_in_background` for anything beyond a quick check: background commands have no timeout, and you are notified when Codex finishes. Simple runs take 40 to 90 seconds; real tasks can take much longer.
+[`codex-instructions.md`](codex-instructions.md) tells Codex that Claude Code, not the user, sends the prompt and reads the report; pass it on every new run, including `review` (`resume` keeps it). stdout carries only Codex's final answer; the transcript goes to the log. Use the Bash tool's `run_in_background` for anything beyond a quick check: background commands have no timeout, and you are notified when Codex finishes. Simple runs take 40 to 90 seconds; real tasks can take much longer.
 
 The log's `session id:` line gives the id for `resume`; append follow-up logs to the same file. Open the log only when the exit code is nonzero, the answer is empty, or you need to see what Codex actually ran. Lines like `failed to refresh available models: request timed out` are harmless noise.
 
@@ -55,6 +56,8 @@ When you check on a long run and its log has not grown for 20 minutes, Codex may
 
 ## Verify and report
 
-Check every condition in the brief's definition of done yourself. After an implementation, read `git diff`, rerun the listed commands, and review the internal choices Codex reports making; a choice that turns out to affect users or other code goes to the user. Send problems back with a `resume` follow-up in the same session; fix only trivial issues yourself. For reviews and research, check the cited code or sources before you rely on a finding.
+Check every condition in the brief's definition of done yourself. After an implementation, read `git diff`, rerun the listed commands, and review the internal choices Codex reports making; a choice that turns out to affect users or other code goes to the user. Send problems back with a `resume` follow-up in the same session; fix only trivial issues yourself.
+
+Treat Codex's reviews, diagnoses, and research as an external reviewer's claims, as the `receiving-code-review` skill describes, and form your own view of the key risks before reading them. Judge how much checking each finding needs: confirm against the code, a reproduction, or the cited source any finding you will act on that is consequential, surprising, or only inferred; an evidently correct minor finding needs no extra check. Codex cannot see this conversation, so a finding that contradicts a decision made with the user is not a defect. Tell the user which findings you accepted, rejected (with the reason), or could not verify.
 
 Tell the user which parts Codex did and what you verified. Show Codex's process only when it explains a problem.
