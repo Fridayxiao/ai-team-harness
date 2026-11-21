@@ -4,98 +4,68 @@ set -euo pipefail
 HARNESS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 expected_skills=(
-  "skills/agent-groupchat"
-  "skills/animation-vocabulary"
-  "skills/codebase-advisor"
   "skills/code-review"
+  "skills/grill-with-docs"
+  "skills/implement"
+  "skills/implement-spec"
+  "skills/setup-matt-pocock-skills"
+  "skills/to-spec"
+  "skills/to-tickets"
+  "skills/wayfinder"
+  "skills/animation-vocabulary"
   "skills/codex"
   "skills/codebase-design"
-  "skills/consultation-brief"
   "skills/design-taste-frontend"
   "skills/diagnosing-bugs"
   "skills/domain-modeling"
   "skills/emil-design-eng"
-  "skills/grill-with-docs"
   "skills/grilling"
   "skills/handoff"
-  "skills/implement"
   "skills/improve-codebase-architecture"
+  "skills/pr"
   "skills/prototype"
   "skills/pr-readiness"
   "skills/receiving-code-review"
-  "skills/redesign-existing-projects"
   "skills/research"
-  "skills/reuse-opportunity-review"
-  "skills/review-animations"
+  "skills/retro"
   "skills/set-goal"
+  "skills/sync-up"
   "skills/show-me"
-  "skills/setup-matt-pocock-skills"
   "skills/tdd"
   "skills/teach"
   "skills/wait-what"
   "skills/writing-for-agents"
-  "skills/to-spec"
-  "skills/to-tickets"
   "skills/to-questionnaire"
-  "skills/wayfinder"
   "skills/web-design-guidelines"
 )
 
 expected_docs=(
   "README.md"
   "docs/manifest.md"
+  "upstream-skills.tsv"
+  "instructions/CLAUDE.md"
+  "instructions/AGENTS.md"
   "licenses/mattpocock-skills-MIT.txt"
   "licenses/humanlayer-skills-LICENSE.txt"
 )
 
 expected_skill_metadata=(
-  "skills/agent-groupchat/agents/openai.yaml"
-  "skills/codebase-advisor/agents/openai.yaml"
-  "skills/code-review/agents/openai.yaml"
   "skills/codex/agents/openai.yaml"
-  "skills/codebase-design/agents/openai.yaml"
-  "skills/diagnosing-bugs/agents/openai.yaml"
-  "skills/domain-modeling/agents/openai.yaml"
-  "skills/grill-with-docs/agents/openai.yaml"
-  "skills/grilling/agents/openai.yaml"
-  "skills/handoff/agents/openai.yaml"
-  "skills/implement/agents/openai.yaml"
-  "skills/improve-codebase-architecture/agents/openai.yaml"
-  "skills/prototype/agents/openai.yaml"
-  "skills/receiving-code-review/agents/openai.yaml"
-  "skills/research/agents/openai.yaml"
-  "skills/reuse-opportunity-review/agents/openai.yaml"
-  "skills/review-animations/agents/openai.yaml"
   "skills/set-goal/agents/openai.yaml"
-  "skills/setup-matt-pocock-skills/agents/openai.yaml"
-  "skills/tdd/agents/openai.yaml"
-  "skills/teach/agents/openai.yaml"
-  "skills/wait-what/agents/openai.yaml"
-  "skills/writing-for-agents/agents/openai.yaml"
-  "skills/to-spec/agents/openai.yaml"
-  "skills/to-tickets/agents/openai.yaml"
-  "skills/to-questionnaire/agents/openai.yaml"
-  "skills/wayfinder/agents/openai.yaml"
 )
 
 expected_explicit_only_metadata=(
-  "skills/to-questionnaire/agents/openai.yaml"
-  "skills/teach/agents/openai.yaml"
-  "skills/wait-what/agents/openai.yaml"
-  "skills/codebase-advisor/agents/openai.yaml"
   "skills/codex/agents/openai.yaml"
-  "skills/grill-with-docs/agents/openai.yaml"
-  "skills/handoff/agents/openai.yaml"
-  "skills/implement/agents/openai.yaml"
-  "skills/improve-codebase-architecture/agents/openai.yaml"
-  "skills/review-animations/agents/openai.yaml"
-  "skills/to-spec/agents/openai.yaml"
-  "skills/to-tickets/agents/openai.yaml"
-  "skills/setup-matt-pocock-skills/agents/openai.yaml"
-  "skills/wayfinder/agents/openai.yaml"
 )
 
 removed_skills=(
+  "skills/reuse-opportunity-review"
+  "skills/review-animations"
+  "skills/codebase-advisor"
+  "skills/consultation-brief"
+  "skills/redesign-existing-projects"
+  "skills/agent-groupchat"
+  "plugins/orchestrated-delivery/skills/codex-thread-manager"
   "skills/musk-5-step"
   "skills/clarify-and-reuse"
   "skills/delivery-loop"
@@ -108,6 +78,15 @@ removed_skills=(
 )
 
 expected_archived=(
+  "archive/retired-2026-11-12/skills/reuse-opportunity-review/SKILL.md"
+  "archive/retired-2026-11-12/skills/review-animations/SKILL.md"
+  "archive/retired-2026-11-12/skills/codebase-advisor/SKILL.md"
+  "archive/retired-2026-11-12/skills/consultation-brief/SKILL.md"
+  "archive/retired-2026-11-12/skills/redesign-existing-projects/SKILL.md"
+  "archive/retired-2026-10-24/skills/agent-groupchat/SKILL.md"
+  "archive/retired-2026-10-24/skills/agent-groupchat/agents/openai.yaml"
+  "archive/retired-2026-10-24/skills/agent-groupchat/scripts/groupchat.sh"
+  "archive/retired-2026-10-24/tests/test-groupchat.sh"
   "archive/retired-2026-09-04/skills/musk-5-step/SKILL.md"
   "archive/retired-2026-08-25/skills/clarify-and-reuse/SKILL.md"
   "archive/retired-2026-08-25/skills/delivery-loop/SKILL.md"
@@ -117,22 +96,19 @@ expected_archived=(
   "archive/retired-2026-08-25/skills/write-handoff/SKILL.md"
   "archive/retired-2026-08-25/docs/evals/idea2implement.md"
   "archive/retired-2026-08-25/plugins/orchestrated-delivery/skills/delivery-loop/SKILL.md"
-)
-
-expected_plugins=(
-  "plugins/orchestrated-delivery/.codex-plugin/plugin.json"
-  "plugins/orchestrated-delivery/skills/codex-thread-manager/SKILL.md"
-  "plugins/orchestrated-delivery/skills/codex-thread-manager/agents/openai.yaml"
+  "archive/retired-2026-10-24/plugins/orchestrated-delivery/.codex-plugin/plugin.json"
+  "archive/retired-2026-10-24/plugins/orchestrated-delivery/skills/codex-thread-manager/SKILL.md"
+  "archive/retired-2026-10-24/plugins/orchestrated-delivery/skills/codex-thread-manager/agents/openai.yaml"
+  "archive/retired-2026-11-20/agents/architect.toml"
+  "archive/retired-2026-11-20/agents/bug-reproducer.toml"
+  "archive/retired-2026-11-20/agents/docs-maintainer.toml"
+  "archive/retired-2026-11-20/agents/docs-researcher.toml"
+  "archive/retired-2026-11-20/agents/product-designer.toml"
+  "archive/retired-2026-11-20/agents/security-auditor.toml"
 )
 
 expected_agents=(
-  "agents/architect.toml"
-  "agents/bug-reproducer.toml"
   "agents/code-reviewer.toml"
-  "agents/docs-maintainer.toml"
-  "agents/docs-researcher.toml"
-  "agents/product-designer.toml"
-  "agents/security-auditor.toml"
 )
 
 missing=0
@@ -153,13 +129,6 @@ for skill in "${expected_skills[@]}"; do
   declared_name="${declared_name%\'}"
   if [ "$declared_name" != "$skill_name" ]; then
     printf 'skill name mismatch: %s declares %s\n' "$skill" "$declared_name" >&2
-    missing=1
-  fi
-done
-
-for plugin_file in "${expected_plugins[@]}"; do
-  if [ ! -f "$HARNESS_DIR/$plugin_file" ]; then
-    printf 'missing plugin file: %s\n' "$plugin_file" >&2
     missing=1
   fi
 done
@@ -199,6 +168,20 @@ for metadata in "${expected_explicit_only_metadata[@]}"; do
   fi
 done
 
+while IFS=$'\t' read -r skill _; do
+  [ "$skill" = "skill" ] && continue
+  if [ ! -f "$HARNESS_DIR/skills/$skill/SKILL.md" ]; then
+    printf 'upstream-skills.tsv lists a skill missing from skills/: %s\n' "$skill" >&2
+    missing=1
+  fi
+done < "$HARNESS_DIR/upstream-skills.tsv"
+
+# taste-skill photographs are git-ignored and restored by sync-upstream-skills.sh.
+if ! ls "$HARNESS_DIR"/skills/design-taste-frontend/assets/photos/img/*.webp > /dev/null 2>&1; then
+  printf 'design-taste-frontend photographs are missing; run scripts/sync-upstream-skills.sh\n' >&2
+  missing=1
+fi
+
 for skill in "${removed_skills[@]}"; do
   if [ -f "$HARNESS_DIR/$skill/SKILL.md" ]; then
     printf 'retired or renamed skill is still active: %s\n' "$skill" >&2
@@ -217,4 +200,4 @@ if [ "$missing" -ne 0 ]; then
   exit 1
 fi
 
-printf 'harness ok: %s skills, %s plugin files, %s agents\n' "${#expected_skills[@]}" "${#expected_plugins[@]}" "${#expected_agents[@]}"
+printf 'harness ok: %s skills, %s archived artifacts, %s agents\n' "${#expected_skills[@]}" "${#expected_archived[@]}" "${#expected_agents[@]}"

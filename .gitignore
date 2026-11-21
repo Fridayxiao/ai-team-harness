@@ -1,1 +1,7 @@
 .DS_Store
+
+# Photographs bundled with taste-skill (~21 MB). Not committed; scripts/sync-upstream-skills.sh
+# restores them from upstream. Run it after cloning, before installing.
+skills/design-taste-frontend/**/*.jpg
+skills/design-taste-frontend/**/*.jpeg
+skills/design-taste-frontend/**/*.webp

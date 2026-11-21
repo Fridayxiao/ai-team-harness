@@ -8,11 +8,17 @@ SKILLS_ARCHIVE_HOME="${SKILLS_ARCHIVE_HOME:-$(dirname "$SKILLS_HOME")/skills-arc
 mkdir -p "$SKILLS_HOME"
 
 retired_skills=(
+  "agent-groupchat"
   "clarify-and-reuse"
+  "codebase-advisor"
+  "consultation-brief"
   "delivery-loop"
   "idea2implement"
   "improve"
   "musk-5-step"
+  "redesign-existing-projects"
+  "reuse-opportunity-review"
+  "review-animations"
   "verification-before-completion"
   "write-handoff"
 )
@@ -21,6 +27,10 @@ for skill_name in "${retired_skills[@]}"; do
   archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-08-25"
   if [ "$skill_name" = "musk-5-step" ]; then
     archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-09-04"
+  elif [ "$skill_name" = "redesign-existing-projects" ] || [ "$skill_name" = "codebase-advisor" ] || [ "$skill_name" = "consultation-brief" ] || [ "$skill_name" = "reuse-opportunity-review" ] || [ "$skill_name" = "review-animations" ]; then
+    archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-11-12"
+  elif [ "$skill_name" = "agent-groupchat" ]; then
+    archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-10-24"
   fi
   target="$SKILLS_HOME/$skill_name"
   [ -e "$target" ] || [ -L "$target" ] || continue

@@ -1,67 +1,36 @@
 # Harness Manifest
 
-Date captured: 2026-09-04
+Last updated: 2026-11-12
 
-## Local Source Snapshots
+## Local Skills
 
-These harness copies originate from local user-level sources or retained local bundles.
+Maintained in this harness; not tracked against any upstream.
 
-| Skill | Source Path |
+| Skill | Source |
 |---|---|
-| `agent-groupchat` | Authored in this harness on 2026-08-14. Simplified on 2026-09-05 to messages, advisory file claims, and optional rendered snapshots. Removed Git operations, code-state tracking, cursors, and polling; new completions reference an exact claim and match its owner. Historical task-only completions remain readable with owner/order scoping. |
-| `animation-vocabulary` | `/Users/david/.agents/skills/animation-vocabulary` |
-| `consultation-brief` | Authored locally on 2026-09-04, translated into English and copied into this harness. Installed at `/Users/david/.agents/skills/consultation-brief`; the identical `.codex/skills` copy was removed to avoid duplication. Prepares consultation materials only; output follows the user's language. |
 | `codex` | Authored on 2026-09-24 for Claude Code; installed at `/Users/david/.agents/skills/codex`. Claude Code delegates implementation, reviews, diagnosis, and research to the Codex CLI through `codex exec`, and uses it in place of fresh subagents. Long runs use Claude Code background tasks, which have no timeout (verified on 2026-09-25 with a 131-second Codex run under a 60-second timeout); an earlier detached runner script was removed because it duplicated that and kept Codex running after Claude Code exited. `brief-template.md` requires every brief to carry a checkable definition of done; `codex-instructions.md` is passed as Codex `developer_instructions` so Codex knows Claude Code, not the user, sends its prompts. `agents/openai.yaml` makes it explicit-only for Codex, which should not invoke it on itself. Flag behaviour verified against codex-cli 0.156.1. |
-| `codebase-advisor` | Derived from the archived `improve`; renamed, made explicit-only, and bounded away from Matt's architecture-only `improve-codebase-architecture`. |
-| `design-taste-frontend` | `/Users/david/.agents/skills/design-taste-frontend` |
-| `emil-design-eng` | `/Users/david/.agents/skills/emil-design-eng` |
 | `pr-readiness` | Authored for this harness on 2026-09-04; installed at `/Users/david/.agents/skills/pr-readiness`. The identical `.codex/skills` copy was removed to avoid duplication. Performs scoped pre-PR review and cleanup; complements the upstream `code-review` reporting workflow without depending on it. The global trigger is documented in README. |
-| `redesign-existing-projects` | `/Users/david/.agents/skills/redesign-existing-projects` |
-| `reuse-opportunity-review` | `/Users/david/.agents/skills/reuse-opportunity-review` |
-| `review-animations` | `/Users/david/.agents/skills/review-animations` |
 | `set-goal` | Local skill strengthened on 2026-08-25 with core-focus review and a stagnation gate for long-running goals; installed to `/Users/david/.agents/skills/set-goal`. |
-| `web-design-guidelines` | `/Users/david/.agents/skills/web-design-guidelines` |
+| `sync-up` | Written by the user (files dated 2026-11-14) and installed only at `/Users/david/.agents/skills/sync-up`; added to the harness on 2026-11-21. Its instructions are in Chinese. `SKILL.md` points to `references/files.md`, `references/sync-mode.md`, and `references/work-mode.md`, but the installed copy kept those three files at the skill root; the harness copy moves them into `references/` with no text changes, so the paths resolve. |
 
-On 2026-09-09, `consultation-brief` adopted recipient framing and focused questions inspired by Matt's `to-questionnaire`. It retains evidence, attempted fixes, counterevidence, and uncertainty for expert judgment. `to-questionnaire` remains the separate workflow for collecting missing information through a fill-in document.
+## Upstream Skills
 
-## Matt Pocock Upstream Skills
+Every other active skill is a verbatim copy of an upstream directory. [`upstream-skills.tsv`](../upstream-skills.tsv) is the source of truth for each skill's repository, path, and the commit it currently matches; `scripts/sync-upstream-skills.sh` updates all of them to their repositories' default branch. See README for the update procedure.
 
-Upstream repository: [`mattpocock/skills`](https://github.com/mattpocock/skills)
+### Policy
 
-- Branch: `main`
-- Commit: [`3cca18b368ae95cdbdebbff572ccafa662551015`](https://github.com/mattpocock/skills/commit/3cca18b368ae95cdbdebbff572ccafa662551015)
-- Rechecked on 2026-09-04: upstream changes since the previous snapshot affect only its developer linking script and `CLAUDE.md`; selected skill contents are unchanged.
-- License: MIT; retained at `licenses/mattpocock-skills-MIT.txt`
+- Upstream skills follow upstream. Their content, frontmatter (including Claude-only keys such as `disable-model-invocation` and `argument-hint`), and `agents/openai.yaml` are never edited locally, so invocation policy is whatever upstream ships. Codex 0.164.0 loads skills carrying the Claude-only keys (checked 2026-11-12).
+- Before 2026-11-12 the harness removed those frontmatter keys to satisfy `skill-creator`'s `quick_validate.py`, and added local `agents/openai.yaml` files to `receiving-code-review` (display metadata) and `review-animations` (explicit-only in Codex). Both adaptations were dropped at the user's request.
+- When upstream deletes or moves a skill, the sync script stops and reports it. Archive the skill or fix its path; do not keep a stale copy active.
+- Adding a skill from an upstream repository is a user decision. Matt's `in-progress`, `deprecated`, `misc`, and `personal` buckets are not mirrored.
 
-| Harness Skill | Upstream Path | Sync Status |
-|---|---|---|
-| `code-review` | `skills/engineering/code-review` | Exact upstream copy. |
-| `codebase-design` | `skills/engineering/codebase-design` | Exact upstream copy. |
-| `diagnosing-bugs` | `skills/engineering/diagnosing-bugs` | Exact upstream copy. |
-| `domain-modeling` | `skills/engineering/domain-modeling` | Exact upstream copy. |
-| `grill-with-docs` | `skills/engineering/grill-with-docs` | Upstream copy with Claude-only frontmatter removed; upstream Codex invocation policy retained. |
-| `grilling` | `skills/productivity/grilling` | Exact upstream copy. |
-| `handoff` | `skills/productivity/handoff` | Upstream copy with Claude-only frontmatter removed; replaces the active local `write-handoff`. |
-| `implement` | `skills/engineering/implement` | Upstream copy with Claude-only frontmatter removed; replaces the active local `delivery-loop`. |
-| `improve-codebase-architecture` | `skills/engineering/improve-codebase-architecture` | Upstream copy with Claude-only frontmatter removed. |
-| `prototype` | `skills/engineering/prototype` | Exact upstream copy. |
-| `research` | `skills/engineering/research` | Exact upstream copy; required by the `wayfinder` research ticket flow. |
-| `setup-matt-pocock-skills` | `skills/engineering/setup-matt-pocock-skills` | Upstream copy with Claude-only frontmatter removed, including GitHub, GitLab, and local wayfinding operations. |
-| `tdd` | `skills/engineering/tdd` | Exact upstream copy. |
-| `teach` | `skills/productivity/teach` | Added 2026-09-09; upstream copy with Claude-only frontmatter removed, supporting formats and explicit-only Codex metadata retained. |
-| `to-spec` | `skills/engineering/to-spec` | Upstream copy with Claude-only frontmatter removed. |
-| `to-tickets` | `skills/engineering/to-tickets` | Upstream copy with Claude-only frontmatter removed. |
-| `to-questionnaire` | `skills/productivity/to-questionnaire` | Added 2026-09-09; upstream copy with Claude-only frontmatter removed and explicit-only Codex metadata retained. |
-| `wayfinder` | `skills/engineering/wayfinder` | Upstream copy with Claude-only frontmatter removed. |
-| `wait-what` | `skills/productivity/wait-what` | Added 2026-09-09; upstream copy with Claude-only frontmatter removed and explicit-only Codex metadata retained. |
-| `writing-for-agents` | `skills/productivity/writing-for-agents` | Added 2026-09-09; exact upstream copy with supporting mechanics reference and model-invoked metadata. |
+### Notes on specific upstream skills
 
-### Upstream Selection Policy
-
-- Matt's upstream wording, supporting resources, and invocation metadata take precedence over conflicting local workflow behavior.
-- Selected upstream directories are copied verbatim except that Codex rejects Claude-only `disable-model-invocation` and `argument-hint` frontmatter. Those keys are removed while upstream `agents/openai.yaml` preserves the invocation policy; local integration is otherwise recorded in harness docs rather than embedded into the skills.
-- `in-progress`, `deprecated`, `misc`, and `personal` upstream buckets are not mirrored automatically.
-- Stable upstream skills outside the selected engineering flow are added only when explicitly requested or required by an installed skill.
+- Matt's `handoff` and `implement` replace the archived local `write-handoff` and `delivery-loop`. `research` is required by `wayfinder`'s research ticket flow.
+- `design-taste-frontend` (taste-skill v2.5.1 as of 2026-11-12) bundles about 37 MB of assets, including about 21 MB of photographs (jpg, jpeg, webp) that are git-ignored at the user's request and restored by the sync script; its scripts need Node 22+ and Chrome, Edge, or Chromium. It no longer has a separate redesign skill.
+- `web-design-guidelines` fetches its rules from `vercel-labs/web-interface-guidelines` at run time.
+- `show-me` is copied from `humanlayer/skills`; its license is at `licenses/humanlayer-skills-LICENSE.txt`. Matt's skills are MIT, at `licenses/mattpocock-skills-MIT.txt`.
+- Sync history: [2026-10-24](skill-update-audit-2026-10-24.md), [2026-11-12](skill-update-audit-2026-11-12.md).
 
 ### Rename Migration
 
@@ -74,6 +43,14 @@ No aliases are retained. Keeping both names would duplicate trigger surfaces and
 
 ## Archived Workflow Skills
 
+Retired at the user's request on 2026-11-12 and preserved under `archive/retired-2026-11-12/skills/`: `codebase-advisor` (local, derived from shadcn's `improve`), `consultation-brief` (local), `reuse-opportunity-review` (local; overlapped Matt's `retro`), and `review-animations` (`emilkowalski/skills@4061b67`; overlapped `emil-design-eng`).
+
+`agent-team` (local, Chinese-language team-composition rules with software, product, research, and scientific-research references) was never part of the harness; it lived only in `~/.agents/skills`. It was retired at the user's request on 2026-11-18 and moved to `~/.agents/skills-archive/retired-2026-11-18/agent-team/`. Its members were meant to be Codex runs, and the `codex` skill already covers briefing, definition of done, and verification; separate Codex sessions already isolate stages with different goals and context. If scientific-research collaboration (the user leads the research, agents act as discussion and critique partners) becomes a need, its `references/scientific-research.md` is the part worth reviving as a small skill.
+
+`redesign-existing-projects` is preserved under `archive/retired-2026-11-12/skills/`. Upstream `Leonxlnx/taste-skill` merged it into `design-taste-frontend` and deleted it on 2026-10-19 (`825e306`); the archived copy matches `3c7017d`.
+
+`agent-groupchat` was retired at the user's request on 2026-10-24. The complete source is preserved under `archive/retired-2026-10-24/skills/agent-groupchat/`, with its dedicated test at `archive/retired-2026-10-24/tests/test-groupchat.sh`; both are excluded from installation. The source was authored in this harness on 2026-08-14 and simplified on 2026-09-05 to messages, advisory file claims, and optional rendered snapshots. Installed copies are archived separately because they can differ from this source snapshot.
+
 `musk-5-step` is preserved under `archive/retired-2026-09-04/skills/`. Its mandatory five-stage workflow and fixed outputs add process overhead; requirement questioning and simplification are covered by Matt's skills and repository instructions.
 
 The following former active skills and supporting artifacts are preserved under `archive/retired-2026-08-25/` and excluded from installation:
@@ -82,45 +59,30 @@ The following former active skills and supporting artifacts are preserved under 
 |---|---|
 | `skills/delivery-loop` | Its end-to-end orchestration conflicts with Matt's composable `implement` flow. |
 | `skills/idea2implement` | Its idea-to-delivery orchestration overlaps `grill-with-docs`, `wayfinder`, `to-spec`, and `to-tickets`. |
-| `skills/improve` | Original target-only advisor skill retained under its old name; its distinct broad-audit behavior was restored as explicit-only `codebase-advisor`, while architecture-only surveys remain owned by Matt's `improve-codebase-architecture`. |
+| `skills/improve` | Original target-only advisor skill retained under its old name; its broad-audit behavior lived on as `codebase-advisor` until that was also retired on 2026-11-12, while architecture-only surveys remain owned by Matt's `improve-codebase-architecture`. |
 | `skills/write-handoff` | Replaced by Matt's `handoff`. |
 | `skills/clarify-and-reuse` | Its broad automatic workflow overlaps Matt's explicit grilling and model-invoked research/design skills; its reuse-first behavior was intentionally not retained. |
 | `skills/verification-before-completion` | Its verification gate duplicates Matt's `implement`/`code-review` flow and the repository's AGENTS instructions. |
 | `docs/evals/idea2implement*` | Evaluation material retained with the archived skill. |
-| `plugins/orchestrated-delivery/skills/delivery-loop` | Retired plugin copy; the active plugin retains only `codex-thread-manager`. |
+| `plugins/orchestrated-delivery/skills/delivery-loop` | Plugin copy retired on 2026-08-25; the remaining plugin was archived on 2026-10-24. |
 
-## Other Retained Upstream Skills
+## Archived Personal Plugins
 
-Updated on 2026-09-04:
+| Plugin | Original Source | Archive Path |
+|---|---|---|
+| `orchestrated-delivery` | `/Users/david/plugins/orchestrated-delivery` | `archive/retired-2026-10-24/plugins/orchestrated-delivery/` |
 
-- `emil-design-eng` and `review-animations`: [emilkowalski/skills](https://github.com/emilkowalski/skills) at `d23d7f8`. Skill bodies and supporting standards match upstream, including its Base UI examples. `review-animations` retains local explicit-only Codex metadata and omits upstream's Claude-only `disable-model-invocation` frontmatter.
-- `receiving-code-review`: [obra/superpowers](https://github.com/obra/superpowers) at `b36e082`. Body matches upstream; local UI metadata is retained.
-
-`show-me` is an exact copy of `plugins/show-me/skills/show-me` from [humanlayer/skills](https://github.com/humanlayer/skills) at commit `3c2629142c5d437428269b1b722b08c0b87f574d`. The upstream license is retained at `licenses/humanlayer-skills-LICENSE.txt`. It has no supporting files or package dependencies; it chooses concise visual formats for explaining the current topic.
-
-| Skill | Source Path |
-|---|---|
-| `receiving-code-review` | `/Users/david/.codex/plugins/cache/openai-curated/superpowers/3fdeeb49/skills/receiving-code-review` |
-
-## Personal Plugins
-
-| Plugin | Source Path |
-|---|---|
-| `orchestrated-delivery` | `/Users/david/plugins/orchestrated-delivery`; retained identity, now exposes only `codex-thread-manager`. |
-
-Simplified `codex-thread-manager` on 2026-09-08 to reduce dependence on Codex version details. It retains management responsibilities, authorization, the distinction between user-visible tasks and internal subagents, context handoffs, coordination, and evidence-based acceptance. Operation selection is left to the capabilities and instructions available at execution time; the skill contains no tool names, parameters, API recipes, or personal management-project rules.
+Retired on 2026-10-24 because current Codex tool instructions and the `agents-manager` project rules cover its requirements. The plugin has no unique tools or scripts. The archive preserves the complete plugin, including the 28-line `codex-thread-manager` revision from 2026-10-16 and its metadata; it is excluded from installation.
 
 ## Agents
 
 | Agent | File |
 |---|---|
-| `architect` | `agents/architect.toml` |
-| `bug-reproducer` | `agents/bug-reproducer.toml` |
 | `code-reviewer` | `agents/code-reviewer.toml` |
-| `docs-maintainer` | `agents/docs-maintainer.toml` |
-| `docs-researcher` | `agents/docs-researcher.toml` |
-| `product-designer` | `agents/product-designer.toml` |
-| `security-auditor` | `agents/security-auditor.toml` |
+
+On 2026-11-20 the harness copy of `code-reviewer.toml` was replaced with the installed `~/.codex/agents/code-reviewer.toml` (edited 2026-09-05), which adds a Simplicity review axis and drops the pinned `model`. The earlier harness version is in the initial commit `178d9da`.
+
+`architect`, `bug-reproducer`, `docs-maintainer`, `docs-researcher`, `product-designer`, and `security-auditor` were archived to `archive/retired-2026-11-20/agents/` on 2026-11-20. The user confirmed they were outdated and unused; none of them was installed in `~/.codex/agents`.
 
 ## Portability Notes
 

@@ -34,7 +34,7 @@ Before launching, reread the brief as an engineer who has never seen this conver
 | Review of the current diff with Codex's built-in reviewer | `review --uncommitted` (or `--base <branch>`, `--commit <sha>`) `-c web_search='"live"'`, with no `-` and stdin from `/dev/null` |
 | Follow-up in the same session | `resume <session-id> -c sandbox_mode='"<mode>"'`, plus `-c web_search='"live"'` when the mode is read-only |
 
-Always pass `-c model_reasoning_effort='"medium"'`; raise it to `"high"` or `"xhigh"` for hard diagnosis or design critique.
+Always pass `-c model_reasoning_effort='"high"'`; raise it to `"xhigh"` for hard diagnosis or design critique.
 
 Codex implements directly in the working tree. Add `--worktree` when the work must be isolated: when several Codex jobs must write in parallel (give each its own), or when you are editing the same files. The worktree starts from HEAD, so it does not see uncommitted changes. Carry its diff back yourself, then remove it with `git worktree remove <path>`; the path is the `workdir:` line in the log. `resume` has no `-C` and works in the directory it is launched from, so `cd` into the worktree before a follow-up and write the log by its absolute path in the repo's `.codex-runs/`.
 

@@ -1,103 +1,115 @@
 # AI Team Harness
 
-Portable harness for sharing David's custom skills, selected upstream skills, Codex plugins, and one Codex sub-agent team across machines and projects.
+Portable harness for sharing David's custom skills, selected upstream skills, and one Codex sub-agent across machines and projects.
 
-The engineering workflow and selected productivity skills come from [Matt Pocock's skills repository](https://github.com/mattpocock/skills). Credit for those skills belongs to Matt and the upstream contributors. This harness includes a selected subset alongside local skills; see the catalog below and [source manifest](docs/manifest.md) for provenance and compatibility changes.
+The engineering workflow and selected productivity skills come from [Matt Pocock's skills repository](https://github.com/mattpocock/skills). Credit for those skills belongs to Matt and the upstream contributors. This harness includes a selected subset alongside local skills; see the catalog below for each skill's source and the [source manifest](docs/manifest.md) for lineage.
 
 ## Contents
 
 - `skills/`: portable skill copies in a flat namespace.
-- `archive/`: retired local skills and their supporting artifacts; excluded from installation.
-- `agents/`: the 7 Codex sub-agent TOML files.
-- `plugins/`: portable Codex plugins that bundle related skills and metadata.
-- `docs/manifest.md`: exact source lineage, upstream snapshot, and adaptation notes.
+- `archive/`: retired local skills, plugins, and their supporting artifacts; excluded from installation.
+- `agents/`: the Codex `code-reviewer` sub-agent TOML file.
+- `instructions/`: copies of the global `CLAUDE.md` and `AGENTS.md` instruction files.
+- `upstream-skills.tsv`: source repository, path, and current commit for every upstream skill.
+- `docs/manifest.md`: source lineage and history.
 - `licenses/`: third-party license notices for adapted skill sources.
 - `scripts/install-global-skills.sh`: copy skills into a user-level skills directory.
-- `scripts/verify-harness.sh`: check that the expected skills, plugins, and agents exist.
+- `scripts/sync-upstream-skills.sh`: update upstream skills to their repositories' latest commit.
+- `scripts/verify-harness.sh`: check that the expected skills, archived artifacts, and agents exist.
 
 ## Skill Catalog
 
-### Local and retained skills
+Every active skill and where it comes from. "Local" skills are maintained in this harness. Upstream skills are verbatim copies that follow their source repository: `upstream-skills.tsv` records each skill's repository, path, and the commit it currently matches. Per-skill lineage and history live in [docs/manifest.md](docs/manifest.md).
 
-- `agent-groupchat`
-- `animation-vocabulary`
-- `codebase-advisor`
-- `codex` — for Claude Code: delegates implementation, reviews, diagnosis, and research to the Codex CLI with a structured brief and a checkable definition of done; explicit-only for Codex itself.
-- `consultation-brief` — prepares self-contained questions and evidence for another model or expert; does not send materials or invoke models.
-- `design-taste-frontend`
-- `emil-design-eng`
-- `pr-readiness` — reviews and refines a candidate PR for unnecessary code, misleading tests, awkward APIs, realistic usage, and coherent commits.
-- `receiving-code-review`
-- `redesign-existing-projects`
-- `reuse-opportunity-review`
-- `review-animations`
-- `set-goal`
-- `show-me` — concise visual explanations using diagrams, trees, diffs, or focused HTML; copied from HumanLayer.
-- `web-design-guidelines`
+| Skill | Source | Notes |
+|---|---|---|
+| `animation-vocabulary` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/animation-vocabulary` |  |
+| `code-review` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/code-review` |  |
+| `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` |  |
+| `codex` | Local | Claude Code delegates work to the Codex CLI; explicit-only for Codex. |
+| `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `skills/taste-skill` |  |
+| `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` |  |
+| `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` |  |
+| `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/emil-design-eng` |  |
+| `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/grill-with-docs` |  |
+| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` |  |
+| `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` |  |
+| `implement` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/implement` |  |
+| `implement-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/implement-spec` |  |
+| `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/improve-codebase-architecture` |  |
+| `pr` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/pr` |  |
+| `pr-readiness` | Local | Pre-PR review and cleanup. |
+| `prototype` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` |  |
+| `receiving-code-review` | [obra/superpowers](https://github.com/obra/superpowers) `skills/receiving-code-review` |  |
+| `research` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/research` |  |
+| `retro` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/retro` |  |
+| `set-goal` | Local | Codex goal definition. |
+| `sync-up` | Local | Splits long tasks into work mode and sync mode, with a `.sync/` record, so the user can follow and steer the work. |
+| `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/setup-matt-pocock-skills` |  |
+| `show-me` | [humanlayer/skills](https://github.com/humanlayer/skills) `plugins/show-me/skills/show-me` |  |
+| `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` |  |
+| `teach` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/teach` |  |
+| `to-questionnaire` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` |  |
+| `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` |  |
+| `to-tickets` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` |  |
+| `wait-what` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` |  |
+| `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` |  |
+| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) `skills/web-design-guidelines` |  |
+| `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` |  |
 
-### Matt Pocock upstream skills
+Licenses: [Matt Pocock (MIT)](licenses/mattpocock-skills-MIT.txt), [HumanLayer](licenses/humanlayer-skills-LICENSE.txt).
 
-The following skills are copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) `main` at commit [`3cca18b368ae95cdbdebbff572ccafa662551015`](https://github.com/mattpocock/skills/commit/3cca18b368ae95cdbdebbff572ccafa662551015):
+### Updating upstream skills
 
-- `code-review`
-- `codebase-design`
-- `diagnosing-bugs`
-- `domain-modeling`
-- `grill-with-docs`
-- `grilling`
-- `handoff`
-- `implement`
-- `improve-codebase-architecture`
-- `prototype`
-- `research`
-- `setup-matt-pocock-skills`
-- `tdd`
-- `teach`
-- `to-spec`
-- `to-tickets`
-- `to-questionnaire`
-- `wayfinder`
-- `wait-what`
-- `writing-for-agents`
+```bash
+./scripts/sync-upstream-skills.sh   # replace upstream skills with each repo's default-branch copy
+git diff                            # review what upstream changed
+./scripts/verify-harness.sh
+./scripts/install-global-skills.sh
+```
 
-These directories preserve the upstream skill body, supporting resources, `agents/openai.yaml`, and invocation policies without local semantic rewrites. For Codex validation, Claude-only `disable-model-invocation` and `argument-hint` frontmatter keys are removed; explicit-only behavior remains defined by the upstream `agents/openai.yaml`. No other upstream content is changed.
+The sync script fetches every repository before changing anything, so a network failure leaves the harness untouched. It prints each skill it updated and rewrites the commits in `upstream-skills.tsv`. If upstream deleted or moved a skill, the script leaves that skill in place, reports it, and exits 1; archive it or fix its path in `upstream-skills.tsv` by hand. Upstream frontmatter and `agents/openai.yaml` are never edited locally, so invocation policy is whatever upstream ships.
 
-See [docs/manifest.md](docs/manifest.md) for per-skill provenance and [the MIT notice](licenses/mattpocock-skills-MIT.txt) for licensing.
+The photographs bundled with `design-taste-frontend` (jpg, jpeg, webp; about 21 MB) are git-ignored. After cloning the harness, run `./scripts/sync-upstream-skills.sh` before installing; `verify-harness.sh` fails until the photographs are present. The sync fetches each repository's latest commit, so on a fresh clone the skills may move past the commits recorded in `upstream-skills.tsv`; review `git diff` as usual.
 
 ### Archived workflow skills
 
-The local workflow skills `delivery-loop`, `idea2implement`, `improve`, `write-handoff`, `clarify-and-reuse`, and `verification-before-completion` were retired on 2026-08-25 because their responsibilities overlap Matt's composable engineering flow or repository-level instructions. They remain under `archive/retired-2026-08-25/` for reference and are not installed. The distinct broad-audit capability from `improve` was restored under the explicit-only, non-conflicting name `codebase-advisor`.
+The local workflow skills `delivery-loop`, `idea2implement`, `improve`, `write-handoff`, `clarify-and-reuse`, and `verification-before-completion` were retired on 2026-08-25 because their responsibilities overlap Matt's composable engineering flow or repository-level instructions. They remain under `archive/retired-2026-08-25/` for reference and are not installed.
 
 `musk-5-step` was archived under `archive/retired-2026-09-04/` because its mandatory workflow overlaps requirement questioning and simplification already covered by Matt's skills and repository instructions.
 
+`codebase-advisor`, `consultation-brief`, `reuse-opportunity-review`, and `review-animations` were retired at the user's request on 2026-11-12 and archived under `archive/retired-2026-11-12/`. `reuse-opportunity-review` overlapped Matt's `retro`; `review-animations` overlapped `emil-design-eng`, which comes from the same author and includes a review format.
+
+`redesign-existing-projects` was archived under `archive/retired-2026-11-12/` because upstream (`Leonxlnx/taste-skill`) merged it into `design-taste-frontend` and deleted it on 2026-10-19.
+
+`agent-groupchat` was retired at the user's request on 2026-10-24. Its complete source and dedicated test are preserved under `archive/retired-2026-10-24/` and excluded from installation. The archived test can be run with `bash archive/retired-2026-10-24/tests/test-groupchat.sh`.
+
 Cloudflare-published skills that may exist under `~/.codex/skills` are intentionally excluded.
 
-## Plugins
+## Archived Plugins
 
-- `orchestrated-delivery`: retained plugin identity containing only `$codex-thread-manager`; the former `$delivery-loop` bundle is archived.
+`orchestrated-delivery`, containing `codex-thread-manager`, was retired on 2026-10-24. Current Codex tool instructions and the `agents-manager` project rules cover its requirements; the plugin has no unique tools or scripts. Its complete source remains under `archive/retired-2026-10-24/plugins/orchestrated-delivery/` and is excluded from installation.
 
-## Agent Team
+## Codex Agent
 
-The `agents/` directory contains:
+`agents/code-reviewer.toml` is the one Codex sub-agent definition in use. It is a copy of `~/.codex/agents/code-reviewer.toml` and the installer does not copy it; to install it on another machine, copy it to `~/.codex/agents/`.
 
-- `architect`
-- `bug-reproducer`
-- `code-reviewer`
-- `docs-maintainer`
-- `docs-researcher`
-- `product-designer`
-- `security-auditor`
+The other six definitions (`architect`, `bug-reproducer`, `docs-maintainer`, `docs-researcher`, `product-designer`, `security-auditor`) were outdated and unused. They were archived at the user's request on 2026-11-20 under `archive/retired-2026-11-20/agents/`.
+
+## Global Instructions
+
+`instructions/CLAUDE.md` and `instructions/AGENTS.md` are copies of the user-level instruction files `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, saved on 2026-11-21. The installer does not copy them. Edit the installed files first, then copy them back here; to set up another machine, copy them to those paths.
+
+The two files share most rules. Only `CLAUDE.md` has the Subagents section and sends second opinions to Codex, because only Claude Code delegates to Codex. The web-research rule sits under Before implementing in `CLAUDE.md` and under Keep the implementation small in `AGENTS.md`.
 
 ## Install
 
-From this directory:
+From this directory (on a fresh clone, run `./scripts/sync-upstream-skills.sh` first to restore the git-ignored photographs):
 
 ```bash
 ./scripts/verify-harness.sh
 ./scripts/install-global-skills.sh
 ```
-
-For the group chat's claim and message behavior, run `bash tests/test-groupchat.sh`. It uses disposable local boards, not installed skills or a remote repository.
 
 By default, the install script copies every skill to:
 
@@ -112,8 +124,6 @@ SKILLS_HOME="$HOME/.codex/skills" ./scripts/install-global-skills.sh
 ```
 
 The installer copies files rather than creating symlinks, so installed skills keep working if the harness moves. It archives known retired skills outside the discovery root under `~/.agents/skills-archive/`, replaces an existing active target skill with the current harness copy, and skips directories without a `SKILL.md`. Override that sibling archive location with `SKILLS_ARCHIVE_HOME` when needed.
-
-Plugins remain source bundles under `plugins/`; install or refresh them through Codex plugin tooling from the cloned path.
 
 To require the PR refinement pass, add this instruction to your global or project `AGENTS.md` (the installer does not edit it):
 
