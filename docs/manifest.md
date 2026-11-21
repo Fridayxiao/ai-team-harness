@@ -27,6 +27,7 @@ Every other active skill is a verbatim copy of an upstream directory. [`upstream
 ### Notes on specific upstream skills
 
 - Matt's `handoff` and `implement` replace the archived local `write-handoff` and `delivery-loop`. `research` is required by `wayfinder`'s research ticket flow.
+- `triage` was added at the user's request on 2026-11-21 to start using an issue tracker. When it is installed, `setup-matt-pocock-skills` also sets up its label vocabulary, so run setup in a repo before the first `/triage`.
 - `design-taste-frontend` (taste-skill v2.5.1 as of 2026-11-12) bundles about 37 MB of assets, including about 21 MB of photographs (jpg, jpeg, webp) that are git-ignored at the user's request and restored by the sync script; its scripts need Node 22+ and Chrome, Edge, or Chromium. It no longer has a separate redesign skill.
 - `web-design-guidelines` fetches its rules from `vercel-labs/web-interface-guidelines` at run time.
 - `show-me` is copied from `humanlayer/skills`; its license is at `licenses/humanlayer-skills-LICENSE.txt`. Matt's skills are MIT, at `licenses/mattpocock-skills-MIT.txt`.

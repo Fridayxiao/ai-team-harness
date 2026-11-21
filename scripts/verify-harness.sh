@@ -11,6 +11,7 @@ expected_skills=(
   "skills/setup-matt-pocock-skills"
   "skills/to-spec"
   "skills/to-tickets"
+  "skills/triage"
   "skills/wayfinder"
   "skills/animation-vocabulary"
   "skills/codex"

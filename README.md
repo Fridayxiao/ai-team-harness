@@ -52,6 +52,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `to-questionnaire` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` |  |
 | `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` |  |
 | `to-tickets` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` |  |
+| `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/triage` |  |
 | `wait-what` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` |  |
 | `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` |  |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) `skills/web-design-guidelines` |  |
