@@ -10,6 +10,8 @@ The engineering workflow and selected productivity skills come from [Matt Pocock
 - `archive/`: retired local skills, plugins, and their supporting artifacts; excluded from installation.
 - `agents/`: the Codex `code-reviewer` sub-agent TOML file.
 - `instructions/`: copies of the global `CLAUDE.md` and `AGENTS.md` instruction files.
+- `AGENTS.md` and `docs/agents/`: instructions for agents working on this repository; see Project Issue Tracker.
+- `.scratch/`: this repository's issues, as local markdown files.
 - `upstream-skills.tsv`: source repository, path, and current commit for every upstream skill.
 - `docs/manifest.md`: source lineage and history.
 - `licenses/`: third-party license notices for adapted skill sources.
@@ -102,6 +104,12 @@ The other six definitions (`architect`, `bug-reproducer`, `docs-maintainer`, `do
 `instructions/CLAUDE.md` and `instructions/AGENTS.md` are copies of the user-level instruction files `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, saved on 2026-11-21. The installer does not copy them. Edit the installed files first, then copy them back here; to set up another machine, copy them to those paths.
 
 The two files share most rules. Only `CLAUDE.md` has the Subagents section and sends second opinions to Codex, because only Claude Code delegates to Codex. The web-research rule sits under Before implementing in `CLAUDE.md` and under Keep the implementation small in `AGENTS.md`.
+
+## Project Issue Tracker
+
+Work on this harness is tracked with Matt Pocock's engineering skills, set up on 2026-11-21 with `setup-matt-pocock-skills`. Issues are local markdown files under `.scratch/`, committed with the repository, so they are public: keep secrets and private details out of them. `docs/agents/` holds the tracker conventions, the triage roles, and the domain-doc rules.
+
+The root `AGENTS.md` holds these project rules. It is separate from `instructions/AGENTS.md`, which is a copy of the user-level Codex instructions. Claude Code v2.1.277 and later reads the root `AGENTS.md` directly because the repository has no `CLAUDE.md`; adding a `CLAUDE.md` here would stop that, so import `AGENTS.md` from it if one is ever needed.
 
 ## Install
 

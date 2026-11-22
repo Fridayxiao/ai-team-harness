@@ -46,6 +46,10 @@ expected_docs=(
   "upstream-skills.tsv"
   "instructions/CLAUDE.md"
   "instructions/AGENTS.md"
+  "AGENTS.md"
+  "docs/agents/issue-tracker.md"
+  "docs/agents/triage-labels.md"
+  "docs/agents/domain.md"
   "licenses/mattpocock-skills-MIT.txt"
   "licenses/humanlayer-skills-LICENSE.txt"
 )
