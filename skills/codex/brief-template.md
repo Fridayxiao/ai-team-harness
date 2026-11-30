@@ -1,6 +1,6 @@
 # Codex brief template
 
-Codex reads only this brief and the repository. Fill every section; write "none" where a section truly does not apply.
+Codex reads only this brief and the repository. For implementation, fill every section and write "none" where a section truly does not apply. For read-only work (review, diagnosis, research), Context, Task, Definition of done, and Report are enough; add Scope or Constraints only when they say something the task does not.
 
 ```markdown
 ## Context
