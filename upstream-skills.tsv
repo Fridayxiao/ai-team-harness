@@ -15,6 +15,7 @@ improve-codebase-architecture	mattpocock/skills	skills/engineering/improve-codeb
 pr	mattpocock/skills	skills/engineering/pr	5863806dd4e15c63174bee4e7515a4256792ecfa
 prototype	mattpocock/skills	skills/engineering/prototype	5863806dd4e15c63174bee4e7515a4256792ecfa
 receiving-code-review	obra/superpowers	skills/receiving-code-review	22f0b463e7a5e579904dd6211a520321035526f7
+reframe	cursor/plugins	pstack/skills/reframe	837719080ab799afe01f1ed142f0feb64a6302bf
 research	mattpocock/skills	skills/engineering/research	5863806dd4e15c63174bee4e7515a4256792ecfa
 retro	mattpocock/skills	skills/engineering/retro	5863806dd4e15c63174bee4e7515a4256792ecfa
 setup-matt-pocock-skills	mattpocock/skills	skills/engineering/setup-matt-pocock-skills	5863806dd4e15c63174bee4e7515a4256792ecfa
@@ -25,6 +26,7 @@ to-questionnaire	mattpocock/skills	skills/productivity/to-questionnaire	5863806d
 to-spec	mattpocock/skills	skills/engineering/to-spec	5863806dd4e15c63174bee4e7515a4256792ecfa
 to-tickets	mattpocock/skills	skills/engineering/to-tickets	5863806dd4e15c63174bee4e7515a4256792ecfa
 triage	mattpocock/skills	skills/engineering/triage	5863806dd4e15c63174bee4e7515a4256792ecfa
+unslop	cursor/plugins	pstack/skills/unslop	837719080ab799afe01f1ed142f0feb64a6302bf
 wait-what	mattpocock/skills	skills/productivity/wait-what	5863806dd4e15c63174bee4e7515a4256792ecfa
 wayfinder	mattpocock/skills	skills/engineering/wayfinder	5863806dd4e15c63174bee4e7515a4256792ecfa
 web-design-guidelines	vercel-labs/agent-skills	skills/web-design-guidelines	1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62

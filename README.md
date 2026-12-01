@@ -43,6 +43,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `pr-readiness` | Local | Pre-PR review and cleanup. |
 | `prototype` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` |  |
 | `receiving-code-review` | [obra/superpowers](https://github.com/obra/superpowers) `skills/receiving-code-review` |  |
+| `reframe` | [cursor/plugins](https://github.com/cursor/plugins) `pstack/skills/reframe` |  |
 | `research` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/research` |  |
 | `retro` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/retro` |  |
 | `set-goal` | Local | Codex goal definition. |
@@ -55,12 +56,13 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` |  |
 | `to-tickets` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` |  |
 | `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/triage` |  |
+| `unslop` | [cursor/plugins](https://github.com/cursor/plugins) `pstack/skills/unslop` |  |
 | `wait-what` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` |  |
 | `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` |  |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) `skills/web-design-guidelines` |  |
 | `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` |  |
 
-Licenses: [Matt Pocock (MIT)](licenses/mattpocock-skills-MIT.txt), [HumanLayer](licenses/humanlayer-skills-LICENSE.txt).
+Licenses: [Matt Pocock (MIT)](licenses/mattpocock-skills-MIT.txt), [HumanLayer](licenses/humanlayer-skills-LICENSE.txt), [pstack (MIT)](licenses/cursor-plugins-pstack-LICENSE.txt).
 
 ### Updating upstream skills
 
@@ -146,4 +148,4 @@ mkdir -p ~/.config/git && echo '.codex-runs/' >> ~/.config/git/ignore
 
 To have Claude Code use Codex in place of fresh subagents, add this to your global `CLAUDE.md` (the installer does not edit it):
 
-> Use Codex through the `codex` skill wherever you would spawn a fresh subagent, including subagents that another skill's steps call for. Keep the Agent tool for forks that need this conversation's context and for claude-code-guide questions about Claude Code itself.
+> Use Codex through the `codex` skill wherever you would spawn a fresh subagent, including subagents another skill calls for. Writing and discussion are the exception: drafting documents and prose, or talking ideas through, stay with you or with subagents from the Agent tool. Also keep the Agent tool for forks that need this conversation's context and for claude-code-guide.

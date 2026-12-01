@@ -27,6 +27,7 @@ expected_skills=(
   "skills/prototype"
   "skills/pr-readiness"
   "skills/receiving-code-review"
+  "skills/reframe"
   "skills/research"
   "skills/retro"
   "skills/set-goal"
@@ -35,6 +36,7 @@ expected_skills=(
   "skills/tdd"
   "skills/teach"
   "skills/wait-what"
+  "skills/unslop"
   "skills/writing-for-agents"
   "skills/to-questionnaire"
   "skills/web-design-guidelines"
@@ -52,6 +54,7 @@ expected_docs=(
   "docs/agents/domain.md"
   "licenses/mattpocock-skills-MIT.txt"
   "licenses/humanlayer-skills-LICENSE.txt"
+  "licenses/cursor-plugins-pstack-LICENSE.txt"
 )
 
 expected_skill_metadata=(

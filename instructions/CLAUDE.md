@@ -24,7 +24,7 @@ Check whether the change affects project documentation and update it where neede
 
 ### Subagents
 
-Use Codex through the `codex` skill wherever you would spawn a fresh subagent, including subagents another skill calls for. Keep the Agent tool for forks that need this conversation's context and for claude-code-guide.
+Use Codex through the `codex` skill wherever you would spawn a fresh subagent, including subagents another skill calls for. Writing and discussion are the exception: drafting documents and prose, or talking ideas through, stay with you or with subagents from the Agent tool. Also keep the Agent tool for forks that need this conversation's context and for claude-code-guide.
 
 ## First Principles
 

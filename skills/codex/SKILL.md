@@ -1,6 +1,6 @@
 ---
 name: codex
-description: Delegate work to the Codex CLI as a subagent. Use whenever you would spawn a fresh subagent (including one another skill calls for), for implementation work you choose to hand off, for a second opinion from a different model (design review, code review before a commit, hard diagnosis), for research, or whenever the user mentions codex.
+description: Delegate work to the Codex CLI as a subagent. Use whenever you would spawn a fresh subagent (including one another skill calls for), except for writing and discussion; for implementation work you choose to hand off; for a second opinion from a different model (design review, code review before a commit, hard diagnosis); for research; or whenever the user mentions codex.
 ---
 
 # Codex as a subagent
@@ -14,7 +14,7 @@ Codex is a separate agent (an OpenAI model) that works in the same repository. Y
 - **Code reviewer.** Use Codex for the review the user requires before a commit.
 - **Researcher.** Docs, API behaviour, unfamiliar code.
 
-Codex replaces fresh subagents from the Agent tool, including those another skill's steps call for: give Codex the prompt you would have given the subagent, and run several Codex jobs in parallel where the skill fans out. Parallel read-only jobs are fine; prefer a single Codex job for writing. Keep the Agent tool for forks that need this conversation's context and for claude-code-guide questions about Claude Code itself.
+Codex replaces fresh subagents from the Agent tool, including those another skill's steps call for: give Codex the prompt you would have given the subagent, and run several Codex jobs in parallel where the skill fans out. Parallel read-only jobs are fine; prefer a single Codex job for changes to files. Writing and discussion are the exception: drafting documents and prose, or talking ideas through, stay with you or with subagents from the Agent tool. Also keep the Agent tool for forks that need this conversation's context and for claude-code-guide questions about Claude Code itself.
 
 When Codex's review or diagnosis conflicts with your own view, show the user both positions with their evidence and let the user decide.
 
