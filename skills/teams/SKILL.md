@@ -56,6 +56,12 @@ Without `delegate_task`, for example in Claude Code on its own, only Codex is av
 
 Check every condition in the brief's definition of done yourself. After an implementation, read `git diff`, rerun the listed commands, and review the internal choices the delegate reports making; a choice that turns out to affect users or other code goes to the user. Fix small problems yourself. Send larger ones back: in T3 Code as a new `delegate_task` carrying the brief and the findings, outside it with a `resume` follow-up.
 
-Treat a delegate's reviews, diagnoses, and research as an external reviewer's claims, as the `receiving-code-review` skill describes, and form your own view of the key risks before reading them. Judge how much checking each finding needs: confirm against the code, a reproduction, or the cited source any finding you will act on that is consequential, surprising, or only inferred; an evidently correct minor finding needs no extra check. A delegate cannot see this conversation, so a finding that contradicts a decision made with the user is not a defect. Tell the user which findings you accepted, rejected (with the reason), or could not verify.
+A delegate's answer is input to your judgment, not your answer. Codex in particular takes the question literally and stays with conventional options, so its conclusions can be well sourced and still miss what the user wants. Do not let its framing become yours:
+
+1. Before you read the result, write down your own view: what the user is really after, the hard constraints, and what a good answer would look like.
+2. Separate facts from judgments. Check facts (what the code does, what a source says, a measured number) against the code, a reproduction, or the cited source, in proportion to how much rides on them. Challenge every judgment (a recommendation, a ranking, the way the problem is framed, a conclusion): does it serve the user's goal or only the question as written, what premise does it rest on, and does it survive comparison with your own view?
+3. Give the user your own conclusion. Never relay a delegate's recommendations as they stand: say which you adopt and why, which you reject and why, and where the delegate changed your mind and on what evidence.
+
+For reviews, also follow the `receiving-code-review` skill. A delegate cannot see this conversation, so a finding that contradicts a decision made with the user is not a defect. Tell the user which findings you accepted, rejected (with the reason), or could not verify.
 
 Tell the user which parts each delegate did and what you verified. Show a delegate's process only when it explains a problem.
