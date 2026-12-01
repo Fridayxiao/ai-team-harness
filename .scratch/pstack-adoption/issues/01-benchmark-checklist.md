@@ -1,6 +1,6 @@
 # Decide whether to add pstack's benchmark-checklist
 
-Status: needs-triage
+Status: resolved
 
 ## Context
 
@@ -22,3 +22,5 @@ If added:
 If not added: record the reason here and set `Status: wontfix`.
 
 ## Comments
+
+2026-12-01: Added at the user's request, from the mirror `backnotprop/pstack` (commit `a9eca6c`) instead of `cursor/plugins`; the `SKILL.md` is identical, and the mirror adds an explicit-only `agents/openai.yaml` for Codex. `diff -r` against the mirror is clean, the row is in `upstream-skills.tsv`, and README, manifest, verify script, and `licenses/pstack-MIT.txt` are updated.

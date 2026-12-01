@@ -26,6 +26,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | Skill | Source | Notes |
 |---|---|---|
 | `animation-vocabulary` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/animation-vocabulary` |  |
+| `benchmark-checklist` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/benchmark-checklist` |  |
 | `code-review` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/code-review` |  |
 | `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` |  |
 | `codex` | Local | Claude Code delegates work to the Codex CLI; explicit-only for Codex. |
@@ -36,6 +37,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/grill-with-docs` |  |
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` |  |
 | `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` |  |
+| `how` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/how` |  |
 | `implement` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/implement` |  |
 | `implement-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/implement-spec` |  |
 | `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/improve-codebase-architecture` |  |
@@ -43,26 +45,28 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `pr-readiness` | Local | Pre-PR review and cleanup. |
 | `prototype` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` |  |
 | `receiving-code-review` | [obra/superpowers](https://github.com/obra/superpowers) `skills/receiving-code-review` |  |
-| `reframe` | [cursor/plugins](https://github.com/cursor/plugins) `pstack/skills/reframe` |  |
+| `reframe` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/reframe` |  |
 | `research` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/research` |  |
 | `retro` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/retro` |  |
 | `set-goal` | Local | Codex goal definition. |
-| `sync-up` | Local | Splits long tasks into work mode and sync mode, with a `.sync/` record, so the user can follow and steer the work. |
 | `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/setup-matt-pocock-skills` |  |
+| `sharpen` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/sharpen` |  |
 | `show-me` | [humanlayer/skills](https://github.com/humanlayer/skills) `plugins/show-me/skills/show-me` |  |
+| `sync-up` | Local | Splits long tasks into work mode and sync mode, with a `.sync/` record, so the user can follow and steer the work. |
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` |  |
 | `teach` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/teach` |  |
 | `to-questionnaire` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` |  |
 | `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` |  |
 | `to-tickets` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` |  |
 | `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/triage` |  |
-| `unslop` | [cursor/plugins](https://github.com/cursor/plugins) `pstack/skills/unslop` |  |
+| `unslop` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/unslop` |  |
 | `wait-what` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` |  |
 | `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` |  |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) `skills/web-design-guidelines` |  |
+| `why` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/why` |  |
 | `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/writing-for-agents` |  |
 
-Licenses: [Matt Pocock (MIT)](licenses/mattpocock-skills-MIT.txt), [HumanLayer](licenses/humanlayer-skills-LICENSE.txt), [pstack (MIT)](licenses/cursor-plugins-pstack-LICENSE.txt).
+Licenses: [Matt Pocock (MIT)](licenses/mattpocock-skills-MIT.txt), [HumanLayer](licenses/humanlayer-skills-LICENSE.txt), [pstack (MIT)](licenses/pstack-MIT.txt).
 
 ### Updating upstream skills
 
