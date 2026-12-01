@@ -18,6 +18,7 @@ Out of scope: related work the delegate must leave alone, even if it looks worth
 ## Constraints
 Project conventions, tools to use (for example `uv`, the test command), things that must not change.
 Leave changes uncommitted. When you meet a choice this brief does not settle: if it changes behaviour a user sees or an interface other code relies on, stop and report it with your recommendation; if it is internal to your change, decide it yourself and list it in the report.
+Work through to the definition of done without waiting for approval; the lead, not you, discusses the approach with the user. Put questions and open choices in your report.
 
 ## Definition of done
 Checkable conditions that together mean the task is complete. The delegate must check each one and report its status.
