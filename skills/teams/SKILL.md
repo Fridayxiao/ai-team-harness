@@ -1,0 +1,61 @@
+---
+name: teams
+description: Delegate work to another agent (Codex, Claude, or Gemini), through T3 Code's `delegate_task` or, outside T3 Code, the Codex CLI. Use whenever you would spawn a fresh subagent (including one another skill calls for); for implementation work you choose to hand off; for a second opinion from a different model (design review, code review before a commit, hard diagnosis); for research; or whenever the user mentions codex, delegating, or the team.
+---
+
+# Agent team
+
+You lead. You stay the user's only point of contact: you understand the goal, settle decisions with the user, write the brief, verify the delegate's result, and report. A delegate starts cold every run, so everything it needs must be in the brief or in files it can read.
+
+## Who does what
+
+The user's division of work, kept rough for now:
+
+- **Codex** does the work: implementation, code review, second opinions, research, reading code, hard diagnosis, math and science. It follows instructions literally and can stop early, so state the scope and the definition of done precisely, and check that it finished every part.
+- **Claude** suits architecture, discussion, writing, and long autonomous work whose requirements are not fully spelled out. It tends to over-engineer, so state what is out of scope and check the result for additions nobody asked for.
+- **Gemini** suits architecture, divergent thinking, discussion, writing, images and other visual input, and very long context. It sometimes states things that are not true and is less steady on long tasks, so confirm its factual claims and keep its tasks short.
+
+Prefer handing anything except writing to Codex, as you would hand it to a subagent; this is a preference, not a rule. Decide case by case whether to hand off implementation; small edits are usually faster to make yourself. When you want another view on architecture, writing, or an idea, ask one of the other two.
+
+- **Design reviewer.** Design decisions belong to the user and you. Once you have a candidate design, ask a delegate on a different model from yours (read-only) to critique it and propose alternatives, then bring its advice to the user before the decision is final.
+- **Code reviewer.** Use Codex for the review the user requires before a commit.
+
+Delegates replace fresh subagents, including those another skill's steps call for: give the delegate the prompt you would have given the subagent, and run several in parallel where the skill fans out. Parallel read-only work is fine; let one delegate at a time write in a checkout.
+
+When a delegate's review or diagnosis conflicts with your own view, show the user both positions with their evidence and let the user decide.
+
+## Write the brief
+
+Write the brief following [`brief-template.md`](brief-template.md). The definition of done is its core, and you verify the result against it.
+
+Before launching, reread the brief as an engineer who has never seen this conversation. They must be able to do the task, and to tell for themselves whether it is done, from the brief and the repository alone. Fill any gap before you launch.
+
+## Run
+
+### In T3 Code
+
+When T3 Code's `delegate_task` tool is available, T3's own orchestration instructions say when to use it instead of your native subagent tool and how to call and follow it; follow them. Put the brief in `task`, set `role`, and choose `target` from this table. `orchestrator_capabilities` lists what is available; if a model in the table is missing, tell the user rather than picking another.
+
+| Delegate | `providerInstanceId` | Level | `model` | `options` |
+|---|---|---|---|---|
+| Codex | `codex` | normal (default) | `gpt-6.2-sol` | `{"reasoningEffort": "high", "serviceTier": "priority"}` |
+| | | hard | `gpt-6.2-astra` | `{"reasoningEffort": "high", "serviceTier": "priority"}` |
+| | | hardest | `gpt-6.2-astra` | `{"reasoningEffort": "max", "serviceTier": "priority"}` |
+| Claude | `claudeAgent` | | `claude-opus-5-5` | `{"effort": "high"}` |
+| Gemini | `antigravity` | | `gemini-4-neon` | `{"thought_level": "high"}` |
+
+Pick the Codex level from how hard the task is: `hard` for hard diagnosis, design critique, or changes across many modules; `hardest` only where `hard` is not enough. Use `"serviceTier": "ultrafast"` only when the user asks for more speed, and only on `gpt-6.2-sol`.
+
+For parallel writers, or a writer while you edit the same files, use `isolation: "worktree"`. That checkout starts from your last commit, so commit or pass on anything the delegate needs from your uncommitted edits.
+
+### Outside T3 Code
+
+Without `delegate_task`, for example in Claude Code on its own, only Codex is available, through its CLI: follow [`codex-cli/README.md`](codex-cli/README.md). Never use the CLI inside T3 Code.
+
+## Verify and report
+
+Check every condition in the brief's definition of done yourself. After an implementation, read `git diff`, rerun the listed commands, and review the internal choices the delegate reports making; a choice that turns out to affect users or other code goes to the user. Fix small problems yourself. Send larger ones back: in T3 Code as a new `delegate_task` carrying the brief and the findings, outside it with a `resume` follow-up.
+
+Treat a delegate's reviews, diagnoses, and research as an external reviewer's claims, as the `receiving-code-review` skill describes, and form your own view of the key risks before reading them. Judge how much checking each finding needs: confirm against the code, a reproduction, or the cited source any finding you will act on that is consequential, surprising, or only inferred; an evidently correct minor finding needs no extra check. A delegate cannot see this conversation, so a finding that contradicts a decision made with the user is not a defect. Tell the user which findings you accepted, rejected (with the reason), or could not verify.
+
+Tell the user which parts each delegate did and what you verified. Show a delegate's process only when it explains a problem.

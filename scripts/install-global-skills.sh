@@ -11,6 +11,7 @@ retired_skills=(
   "agent-groupchat"
   "clarify-and-reuse"
   "codebase-advisor"
+  "codex"
   "consultation-brief"
   "delivery-loop"
   "idea2implement"
@@ -29,6 +30,8 @@ for skill_name in "${retired_skills[@]}"; do
     archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-09-04"
   elif [ "$skill_name" = "redesign-existing-projects" ] || [ "$skill_name" = "codebase-advisor" ] || [ "$skill_name" = "consultation-brief" ] || [ "$skill_name" = "reuse-opportunity-review" ] || [ "$skill_name" = "review-animations" ]; then
     archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-11-12"
+  elif [ "$skill_name" = "codex" ]; then
+    archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-12-01"
   elif [ "$skill_name" = "agent-groupchat" ]; then
     archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-10-24"
   fi

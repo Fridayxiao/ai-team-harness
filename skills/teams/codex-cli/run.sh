@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run one Codex job for Claude Code and keep its files in <repo>/.codex-runs/.
-# Usage and the workflow around it are in SKILL.md next to this file.
+# Usage is in README.md next to this file; the workflow around it is in ../SKILL.md.
 set -euo pipefail
 
 usage() {

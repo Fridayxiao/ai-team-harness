@@ -1,0 +1,5 @@
+interface:
+  display_name: "Teams"
+  short_description: "Lead agent delegates work to Codex, Claude, or Gemini"
+policy:
+  allow_implicit_invocation: false

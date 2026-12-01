@@ -1,26 +1,26 @@
-# Codex brief template
+# Brief template
 
-Codex reads only this brief and the repository. For implementation, fill every section and write "none" where a section truly does not apply. For read-only work (review, diagnosis, research), Context, Task, Definition of done, and Report are enough; add Scope or Constraints only when they say something the task does not.
+The delegate reads only this brief and the repository. For implementation, fill every section and write "none" where a section truly does not apply. For read-only work (review, diagnosis, research), Context, Task, Definition of done, and Report are enough; add Scope or Constraints only when they say something the task does not.
 
 ```markdown
 ## Context
 The project and the part of it this task touches. What the user wants and why.
 Relevant files, commands, docs, and findings so far, with paths.
-Decisions already made with the user, which Codex must follow.
+Decisions already made with the user, which the delegate must follow.
 
 ## Task
-One or two sentences: what Codex must do.
+One or two sentences: what the delegate must do.
 
 ## Scope
-In scope: the files, modules, or questions Codex may work on.
-Out of scope: related work Codex must leave alone, even if it looks worth doing.
+In scope: the files, modules, or questions the delegate may work on.
+Out of scope: related work the delegate must leave alone, even if it looks worth doing.
 
 ## Constraints
 Project conventions, tools to use (for example `uv`, the test command), things that must not change.
 Leave changes uncommitted. When you meet a choice this brief does not settle: if it changes behaviour a user sees or an interface other code relies on, stop and report it with your recommendation; if it is internal to your change, decide it yourself and list it in the report.
 
 ## Definition of done
-Checkable conditions that together mean the task is complete. Codex must check each one and report its status.
+Checkable conditions that together mean the task is complete. The delegate must check each one and report its status.
 
 ## Report
 What the final answer must contain, in this order.
@@ -28,7 +28,7 @@ What the final answer must contain, in this order.
 
 ## Definition of done by task type
 
-Each condition must be one Codex can check and you can recheck. "The code works" and "the review is thorough" fail that test; "`uv run pytest tests/test_x.py` passes" and "every changed file reviewed" pass it.
+Each condition must be one the delegate can check and you can recheck. "The code works" and "the review is thorough" fail that test; "`uv run pytest tests/test_x.py` passes" and "every changed file reviewed" pass it.
 
 - **Implementation.** The behaviour to achieve, stated as observable results; the commands that must pass (tests, lint, build) with their exact invocation; the new tests that must exist and what each one checks; no changes outside scope.
 - **Code or design review.** What is under review (diff range, files, design doc) and every item that must be covered; the criteria to judge against (correctness, the spec, project conventions, the stated alternatives); each finding carries evidence (file and line, or a reproduction) and a severity; a covered item with no findings is reported as such.
@@ -37,7 +37,7 @@ Each condition must be one Codex can check and you can recheck. "The code works"
 
 ## Report by task type
 
-- **Implementation.** Files changed with one line each; every definition-of-done condition with its status and the command output that shows it; internal choices Codex made on its own; open questions.
-- **Review.** Findings ranked by severity, each with evidence, how Codex confirmed it (ran it, read the code, or inferred it), and a suggested fix; the items covered with no findings.
+- **Implementation.** Files changed with one line each; every definition-of-done condition with its status and the command output that shows it; internal choices the delegate made on its own; open questions.
+- **Review.** Findings ranked by severity, each with evidence, how the delegate confirmed it (ran it, read the code, or inferred it), and a suggested fix; the items covered with no findings.
 - **Diagnosis.** The cause and its evidence, or the ruled-out hypotheses; the proposed fix and how to verify it.
 - **Research.** Each question with its answer and sources; the unknowns.

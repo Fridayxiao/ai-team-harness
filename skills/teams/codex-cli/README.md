@@ -1,32 +1,8 @@
----
-name: codex
-description: Delegate work to the Codex CLI as a subagent. Use whenever you would spawn a fresh subagent (including one another skill calls for), except for writing and discussion; for implementation work you choose to hand off; for a second opinion from a different model (design review, code review before a commit, hard diagnosis); for research; or whenever the user mentions codex.
----
+# Codex through its CLI
 
-# Codex as a subagent
+Use this outside T3 Code, where `delegate_task` is not available. The rest of the workflow (who does what, the brief, verifying and reporting) is in [`../SKILL.md`](../SKILL.md).
 
-Codex is a separate agent (an OpenAI model) that works in the same repository. You stay the user's only point of contact: you understand the goal, settle decisions with the user, write the brief, verify Codex's result, and report. Codex starts cold every run, so everything it needs must be in the brief or in files it can read.
-
-## Roles
-
-- **Implementer.** Decide case by case whether to hand an implementation task to Codex; small edits are usually faster to make yourself.
-- **Design reviewer.** Design decisions belong to the user and you. Once you have a candidate design, ask Codex (read-only) to critique it and propose alternatives, then bring its advice to the user before the decision is final.
-- **Code reviewer.** Use Codex for the review the user requires before a commit.
-- **Researcher.** Docs, API behaviour, unfamiliar code.
-
-Codex replaces fresh subagents from the Agent tool, including those another skill's steps call for: give Codex the prompt you would have given the subagent, and run several Codex jobs in parallel where the skill fans out. Parallel read-only jobs are fine; prefer a single Codex job for changes to files. Writing and discussion are the exception: drafting documents and prose, or talking ideas through, stay with you or with subagents from the Agent tool. Also keep the Agent tool for forks that need this conversation's context and for claude-code-guide questions about Claude Code itself.
-
-When Codex's review or diagnosis conflicts with your own view, show the user both positions with their evidence and let the user decide.
-
-## Write the brief
-
-Write the prompt to a file following [`brief-template.md`](brief-template.md). The definition of done is the core of the brief, and you verify Codex's result against it.
-
-Before launching, reread the brief as an engineer who has never seen this conversation. They must be able to do the task, and to tell for themselves whether it is done, from the brief and the repository alone. Fill any gap before you launch.
-
-## Run
-
-Run every job through [`run.sh`](run.sh) in this skill's directory (normally `~/.claude/skills/codex/run.sh`), from anywhere inside the repository. For `read`, `write`, and `write-net`, first write the brief to `.codex-runs/<task>.md` at the repository root. Name the task after what it does, using letters, digits, `-`, and `_`.
+Run every job through [`run.sh`](run.sh) in this directory (normally `~/.claude/skills/teams/codex-cli/run.sh`), from anywhere inside the repository. For `read`, `write`, and `write-net`, first write the brief to `.codex-runs/<task>.md` at the repository root. Name the task after what it does, using letters, digits, `-`, and `_`.
 
 | Task | Command |
 |---|---|
@@ -43,7 +19,7 @@ stdout carries Codex's final answer followed by a `[run.sh]` line with the exit 
 
 Use the Bash tool's `run_in_background` for anything beyond a quick check: background commands have no timeout, and you are notified when Codex finishes. Simple runs take 40 to 90 seconds; real tasks can take much longer. When you check on a long run and its log has not grown for 20 minutes, Codex may be hung on a dead connection (openai/codex#31376). Tell the user, and if they agree, stop the background task with `TaskStop`, which also ends Codex. A stopped first run records no session, so retry it under a new task name; a stopped `resume` keeps the session.
 
-### Model, effort, and speed
+## Model, effort, and speed
 
 Pick the level from how hard the task is; the user set this policy:
 
@@ -55,7 +31,7 @@ Pick the level from how hard the task is; the user set this policy:
 
 Speed defaults to `--speed fast` (the `priority` service tier). Use `--speed ultrafast` only when the user asks for more speed, and only at level `normal`; the script rejects it on astra. `resume` keeps the recorded level and speed; pass `--level` or `--speed` to a `resume` to change them for that and later follow-ups.
 
-### The user's own Codex sessions
+## The user's own Codex sessions
 
 When the user asks you to look at or continue a session they ran in Codex (desktop app, IDE, or terminal), ask Codex in that session rather than reading its transcript. `--session <session id>` on `read`, `write`, or `write-net` sends the brief as the next turn of that session, so Codex answers with the session's full context, and later `resume` calls continue it. The user accepts the extra turns in their session. Run from the same project the session worked in.
 
@@ -67,7 +43,7 @@ Codex lets one process write a session at a time. If the run fails with `already
 
 Pick the level as for any task; continuing a session does not keep its original model.
 
-### Worktrees
+## Worktrees
 
 Codex implements directly in the working tree. Add `--worktree` when the work must be isolated: when several Codex jobs must write in parallel (give each its own), or when you are editing the same files. The worktree starts from HEAD, so it does not see uncommitted changes. The `[run.sh] worktree=<path>` line gives its location, and `resume` runs there automatically. From the repo root, carry its changes back, including new and binary files:
 
@@ -76,11 +52,3 @@ git -C "<path>" add -A && git -C "<path>" diff --cached --binary HEAD | git appl
 ```
 
 If `git apply` fails, the worktree still holds the work; resolve the conflict before going further. Remove the worktree with `git worktree remove --force "<path>"` only after `git status` shows the changes in the repository.
-
-## Verify and report
-
-Check every condition in the brief's definition of done yourself. After an implementation, read `git diff`, rerun the listed commands, and review the internal choices Codex reports making; a choice that turns out to affect users or other code goes to the user. Send problems back with a `resume` follow-up in the same session; fix only trivial issues yourself.
-
-Treat Codex's reviews, diagnoses, and research as an external reviewer's claims, as the `receiving-code-review` skill describes, and form your own view of the key risks before reading them. Judge how much checking each finding needs: confirm against the code, a reproduction, or the cited source any finding you will act on that is consequential, surprising, or only inferred; an evidently correct minor finding needs no extra check. Codex cannot see this conversation, so a finding that contradicts a decision made with the user is not a defect. Tell the user which findings you accepted, rejected (with the reason), or could not verify.
-
-Tell the user which parts Codex did and what you verified. Show Codex's process only when it explains a problem.

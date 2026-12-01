@@ -29,7 +29,6 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `benchmark-checklist` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/benchmark-checklist` |  |
 | `code-review` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/code-review` |  |
 | `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` |  |
-| `codex` | Local | Claude Code delegates work to the Codex CLI; explicit-only for Codex. |
 | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `skills/taste-skill` |  |
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` |  |
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` |  |
@@ -55,6 +54,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `sync-up` | Local | Splits long tasks into work mode and sync mode, with a `.sync/` record, so the user can follow and steer the work. |
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` |  |
 | `teach` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/teach` |  |
+| `teams` | Local | The lead agent (Claude or Gemini) delegates work to Codex, Claude, or Gemini through T3 Code's `delegate_task`, or to the Codex CLI outside T3 Code; explicit-only for Codex. |
 | `to-questionnaire` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/to-questionnaire` |  |
 | `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` |  |
 | `to-tickets` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` |  |
@@ -109,7 +109,7 @@ The other six definitions (`architect`, `bug-reproducer`, `docs-maintainer`, `do
 
 `instructions/CLAUDE.md` and `instructions/AGENTS.md` are copies of the user-level instruction files `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, saved on 2026-11-21. The installer does not copy them. Edit the installed files first, then copy them back here; to set up another machine, copy them to those paths.
 
-The two files share most rules. Only `CLAUDE.md` has the Subagents section and sends second opinions to Codex, because only Claude Code delegates to Codex. The web-research rule sits under Before implementing in `CLAUDE.md` and under Keep the implementation small in `AGENTS.md`.
+The two files share most rules. Only `CLAUDE.md` has the Subagents section and sends second opinions to Codex, because the lead agents read it: Claude Code, and Antigravity through the user's own configuration. Codex does not lead, so `AGENTS.md` has no Subagents section. The web-research rule sits under Before implementing in `CLAUDE.md` and under Keep the implementation small in `AGENTS.md`.
 
 ## Project Issue Tracker
 
@@ -144,12 +144,12 @@ To require the PR refinement pass, add this instruction to your global or projec
 
 > Before preparing or opening a PR, use the `pr-readiness` skill to review and refine the changes.
 
-The `codex` skill keeps Codex briefs and logs in `.codex-runs/` at each repo root. Ignore that folder in every repository through your global git ignore file (the default location is `~/.config/git/ignore`):
+Outside T3 Code, the `teams` skill keeps Codex briefs and logs in `.codex-runs/` at each repo root. Ignore that folder in every repository through your global git ignore file (the default location is `~/.config/git/ignore`):
 
 ```bash
 mkdir -p ~/.config/git && echo '.codex-runs/' >> ~/.config/git/ignore
 ```
 
-To have Claude Code use Codex in place of fresh subagents, add this to your global `CLAUDE.md` (the installer does not edit it):
+To have the lead agent use the `teams` skill in place of fresh subagents, add this to your global `CLAUDE.md` (the installer does not edit it):
 
-> Use Codex through the `codex` skill wherever you would spawn a fresh subagent, including subagents another skill calls for. Writing and discussion are the exception: drafting documents and prose, or talking ideas through, stay with you or with subagents from the Agent tool. Also keep the Agent tool for forks that need this conversation's context and for claude-code-guide.
+> Use the `teams` skill wherever you would spawn a fresh subagent, including subagents another skill calls for. Keep your own subagent tool for subagents that need this conversation's context, such as forks, and for helper agents built into your own tool.

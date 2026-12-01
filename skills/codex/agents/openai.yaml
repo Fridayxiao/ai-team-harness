@@ -1,5 +1,0 @@
-interface:
-  display_name: "Codex"
-  short_description: "Claude Code delegates work to Codex CLI"
-policy:
-  allow_implicit_invocation: false

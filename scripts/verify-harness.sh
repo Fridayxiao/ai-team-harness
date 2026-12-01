@@ -14,7 +14,6 @@ expected_skills=(
   "skills/triage"
   "skills/wayfinder"
   "skills/animation-vocabulary"
-  "skills/codex"
   "skills/codebase-design"
   "skills/design-taste-frontend"
   "skills/diagnosing-bugs"
@@ -32,6 +31,7 @@ expected_skills=(
   "skills/retro"
   "skills/set-goal"
   "skills/sync-up"
+  "skills/teams"
   "skills/show-me"
   "skills/tdd"
   "skills/teach"
@@ -62,15 +62,16 @@ expected_docs=(
 )
 
 expected_skill_metadata=(
-  "skills/codex/agents/openai.yaml"
+  "skills/teams/agents/openai.yaml"
   "skills/set-goal/agents/openai.yaml"
 )
 
 expected_explicit_only_metadata=(
-  "skills/codex/agents/openai.yaml"
+  "skills/teams/agents/openai.yaml"
 )
 
 removed_skills=(
+  "skills/codex"
   "skills/reuse-opportunity-review"
   "skills/review-animations"
   "skills/codebase-advisor"
