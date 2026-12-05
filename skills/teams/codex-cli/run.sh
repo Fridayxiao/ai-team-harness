@@ -9,7 +9,7 @@ usage: run.sh read|write|write-net <task> [options] [codex args...]   reads the 
        run.sh review <task> --uncommitted|--base <branch>|--commit <sha> [options] [codex args...]
        run.sh resume <task> [options] [codex args...] < follow-up prompt
 options: --level normal|hard|hardest   (default normal; resume keeps the recorded level)
-         --speed fast|ultrafast        (default fast; ultrafast only at level normal)
+         --speed standard|fast|ultrafast  (default standard; ultrafast only at level normal)
          --session <session id>        read/write/write-net: continue that existing session
          --fork <session id>           read/write/write-net: continue a copy of that session
 EOF
@@ -70,7 +70,7 @@ if [ "$mode" = resume ]; then
   model=$(state_value model) effort=$(state_value effort) tier=$(state_value tier)
 else
   model='' effort='' tier=''
-  level=${level:-normal} speed=${speed:-fast}
+  level=${level:-normal} speed=${speed:-standard}
 fi
 case $level in
   '') ;;
@@ -81,6 +81,7 @@ case $level in
 esac
 case $speed in
   '') ;;
+  standard) tier=default ;;
   fast) tier=priority ;;
   ultrafast) tier=ultrafast ;;
   *) usage ;;

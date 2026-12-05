@@ -38,13 +38,13 @@ When T3 Code's `delegate_task` tool is available, T3's own orchestration instruc
 
 | Delegate | `providerInstanceId` | Level | `model` | `options` |
 |---|---|---|---|---|
-| Codex | `codex` | normal (default) | `gpt-6.2-sol` | `{"reasoningEffort": "high", "serviceTier": "priority"}` |
-| | | hard | `gpt-6.2-astra` | `{"reasoningEffort": "high", "serviceTier": "priority"}` |
-| | | hardest | `gpt-6.2-astra` | `{"reasoningEffort": "max", "serviceTier": "priority"}` |
+| Codex | `codex` | normal (default) | `gpt-6.2-sol` | `{"reasoningEffort": "high", "serviceTier": "default"}` |
+| | | hard | `gpt-6.2-astra` | `{"reasoningEffort": "high", "serviceTier": "default"}` |
+| | | hardest | `gpt-6.2-astra` | `{"reasoningEffort": "max", "serviceTier": "default"}` |
 | Claude | `claudeAgent` | | `claude-opus-5-5` | `{"effort": "high"}` |
 | Gemini | `antigravity` | | `gemini-4-neon` | `{"thought_level": "high"}` |
 
-Pick the Codex level from how hard the task is: `hard` for hard diagnosis, design critique, or changes across many modules; `hardest` only where `hard` is not enough. Use `"serviceTier": "ultrafast"` only when the user asks for more speed, and only on `gpt-6.2-sol`.
+Pick the Codex level from how hard the task is: `hard` for hard diagnosis, design critique, or changes across many modules; `hardest` only where `hard` is not enough. Codex runs at standard speed by default. Use `"serviceTier": "priority"` (Fast) only when the user asks for more speed, and `"ultrafast"` only when they ask for more than that, and only on `gpt-6.2-sol`.
 
 For parallel writers, or a writer while you edit the same files, use `isolation: "worktree"`. That checkout starts from your last commit, so commit or pass on anything the delegate needs from your uncommitted edits.
 

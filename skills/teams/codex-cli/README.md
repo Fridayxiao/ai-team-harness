@@ -29,7 +29,7 @@ Pick the level from how hard the task is; the user set this policy:
 | `hard` | `gpt-6.2-astra`, `high` | Difficult or complex tasks: hard diagnosis, design critique, changes across many modules |
 | `hardest` | `gpt-6.2-astra`, `max` | The most difficult and complex tasks, where `hard` is not enough |
 
-Speed defaults to `--speed fast` (the `priority` service tier). Use `--speed ultrafast` only when the user asks for more speed, and only at level `normal`; the script rejects it on astra. `resume` keeps the recorded level and speed; pass `--level` or `--speed` to a `resume` to change them for that and later follow-ups.
+Speed defaults to `--speed standard` (the `default` service tier). Use `--speed fast` (the `priority` tier) only when the user asks for more speed, and `--speed ultrafast` only when they ask for more than that, and only at level `normal`; the script rejects it on astra. `resume` keeps the recorded level and speed; pass `--level` or `--speed` to a `resume` to change them for that and later follow-ups.
 
 ## The user's own Codex sessions
 
