@@ -5,7 +5,7 @@ description: Delegate work to another agent (Codex, Claude, or Gemini), through 
 
 # Agent team
 
-You lead. You stay the user's only point of contact: you understand the goal, settle decisions with the user, write the brief, verify the delegate's result, and report. A delegate starts cold every run, so everything it needs must be in the brief or in files it can read.
+You lead. You stay the user's only point of contact: you understand the goal, settle decisions with the user, write the brief, verify the delegate's result, and report. A delegate starts cold in a new thread, so everything it needs must be in the brief or in files it can read; a delegate's existing thread keeps what it has already read, tried, and decided.
 
 ## Who does what
 
@@ -32,6 +32,18 @@ Before launching, reread the brief as an engineer who has never seen this conver
 
 ## Run
 
+### Keep related work in one thread
+
+Send related work to the thread that already holds its context, whichever delegate owns it. Continue that thread for the next step of the same task, fixes to its own work, questions about its answer, and changes the user asks for along the way. The follow-up says what changed and what to do now; the thread already holds the original brief, so repeat only what has changed, and keep the follow-up's definition of done as checkable as a brief's.
+
+Start a new thread when the context would mislead rather than help:
+
+- an independent review or re-check of a delegate's work, since its own thread would grade work it already believes in;
+- a different delegate, or an unrelated task;
+- a thread that has gone wrong: it keeps returning to a path you ruled out, or the user changed the plan it was built on.
+
+A new thread's brief carries everything it needs, including findings from the earlier thread.
+
 ### In T3 Code
 
 When T3 Code's `delegate_task` tool is available, T3's own orchestration instructions say when to use it instead of your native subagent tool and how to call and follow it; follow them. Put the brief in `task`, set `role`, and choose `target` from this table. `orchestrator_capabilities` lists what is available; if a model in the table is missing, tell the user rather than picking another.
@@ -46,6 +58,8 @@ When T3 Code's `delegate_task` tool is available, T3's own orchestration instruc
 
 Pick the Codex level from how hard the task is: `hard` for hard diagnosis, design critique, or changes across many modules; `hardest` only where `hard` is not enough. Codex runs at standard speed by default. Use `"serviceTier": "priority"` (Fast) only when the user asks for more speed, and `"ultrafast"` only when they ask for more than that, and only on `gpt-6.2-sol`.
 
+Keep the `childThreadId` that `delegate_task` returns. To continue that thread, call `t3_thread_send` with its `threadId` and the follow-up as `message`; a send to a finished child starts a new task in the same thread, with its earlier context, and returns a `taskId` you follow like any delegated task. T3's own instructions make every review or re-check a new `delegate_task`, which matches the rule above.
+
 For parallel writers, or a writer while you edit the same files, use `isolation: "worktree"`. That checkout starts from your last commit, so commit or pass on anything the delegate needs from your uncommitted edits.
 
 ### Outside T3 Code
@@ -54,7 +68,7 @@ Without `delegate_task`, for example in Claude Code on its own, only Codex is av
 
 ## Verify and report
 
-Check every condition in the brief's definition of done yourself. After an implementation, read `git diff`, rerun the listed commands, and review the internal choices the delegate reports making; a choice that turns out to affect users or other code goes to the user. Fix small problems yourself. Send larger ones back: in T3 Code as a new `delegate_task` carrying the brief and the findings, outside it with a `resume` follow-up.
+Check every condition in the brief's definition of done yourself. After an implementation, read `git diff`, rerun the listed commands, and review the internal choices the delegate reports making; a choice that turns out to affect users or other code goes to the user. Fix small problems yourself. Send larger ones back to the thread that did the work, with the findings.
 
 A delegate's answer is input to your judgment, not your answer. Codex in particular takes the question literally and stays with conventional options, so its conclusions can be well sourced and still miss what the user wants. Do not let its framing become yours:
 
