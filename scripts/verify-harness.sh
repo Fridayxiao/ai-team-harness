@@ -30,6 +30,7 @@ expected_skills=(
   "skills/research"
   "skills/retro"
   "skills/set-goal"
+  "skills/i-learn"
   "skills/sync-up"
   "skills/teams"
   "skills/show-me"
@@ -62,11 +63,13 @@ expected_docs=(
 )
 
 expected_skill_metadata=(
+  "skills/i-learn/agents/openai.yaml"
   "skills/teams/agents/openai.yaml"
   "skills/set-goal/agents/openai.yaml"
 )
 
 expected_explicit_only_metadata=(
+  "skills/i-learn/agents/openai.yaml"
   "skills/teams/agents/openai.yaml"
 )
 

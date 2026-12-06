@@ -1,0 +1,5 @@
+interface:
+  display_name: "I Learn"
+  short_description: "Prioritize learning engineering judgment, internals, and debugging over shipping speed during AI-assisted projects"
+policy:
+  allow_implicit_invocation: false

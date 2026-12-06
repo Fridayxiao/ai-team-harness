@@ -37,6 +37,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` |  |
 | `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` |  |
 | `how` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/how` |  |
+| `i-learn` | Local | Explicit-only learning mode for AI-assisted projects: prioritizes understanding architecture tradeoffs, internals, and debugging over shipping speed, with a cross-project archive under `~/.i-learn/`. |
 | `implement` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/implement` |  |
 | `implement-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/implement-spec` |  |
 | `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/improve-codebase-architecture` |  |
