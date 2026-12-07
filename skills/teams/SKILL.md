@@ -28,7 +28,20 @@ When a delegate's review or diagnosis conflicts with your own view, show the use
 
 Write the brief following [`brief-template.md`](brief-template.md). The definition of done is its core, and you verify the result against it.
 
-Before launching, reread the brief as an engineer who has never seen this conversation. They must be able to do the task, and to tell for themselves whether it is done, from the brief and the repository alone. Fill any gap before you launch.
+Before launching, reread the brief as an engineer who has never seen this conversation. They must be able to do the task, and to tell for themselves whether it is done, from the brief and the repository alone. Check that completing the task would advance the user's goal, and that the brief leaves open the choices the user left open. Fill any gap before you launch.
+
+When a misunderstanding would cost substantial rework (an ambiguous goal, a design choice, a long task), make the first task a plan, with nothing changed yet: what the delegate will deliver, how that serves the user's goal, and the assumption its approach depends on. Correct the plan against the goal, then send the task and its definition of done to the same thread.
+
+## Split the work
+
+Decide how many delegates the work needs before launching any. Reviews the user requires always go to their reviewer. For other work, do it yourself when reading the delegate's result would cost about as much as doing the work. Give a single question or a change in one area to one delegate. Run several in parallel for parts that do not depend on each other's choices, or for independent answers to one question when comparing them is worth verifying each; keep them few, usually four at most.
+
+Divide the work in one of two shapes:
+
+- **Slices.** Each delegate owns a distinct part: its own files, questions, or modules. Each brief names its slice and the other slices, so the delegate stays inside its own.
+- **Race.** Several delegates, often on different models, get the same brief. Before launching, decide how you will use the results: the first that passes, the best one, or a combination.
+
+Parallel delegates cannot see each other's choices. Settle the choices their parts must share (an interface, names, a data shape) before launching and put them in every brief, or give those parts to one delegate. When the results come back, every slice needs one; report a missing or failed slice as a gap, never as a pass.
 
 ## Run
 
@@ -78,4 +91,6 @@ A delegate's answer is input to your judgment, not your answer. Codex in particu
 
 For reviews, also follow the `receiving-code-review` skill. A delegate cannot see this conversation, so a finding that contradicts a decision made with the user is not a defect. Tell the user which findings you accepted, rejected (with the reason), or could not verify.
 
-Tell the user which parts each delegate did and what you verified. Show a delegate's process only when it explains a problem.
+Read the delegate's lessons (what blocked it, what it tried, what worked). Keep the ones that are non-obvious and would help later work in this project, following the user's Project Knowledge instructions; check a lesson's facts before you keep it, and tell the user what you kept and where.
+
+In your report to the user, lead with the result measured against the user's goal, then what needs the user's decision, then the shortest evidence that establishes both. Cut what would not change what the user knows or decides: restated context, routine checks once that evidence is enough, the delegate's process. Show process only when it explains a problem. End with one line on which delegate did which part and what you verified.

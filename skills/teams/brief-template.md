@@ -4,7 +4,8 @@ The delegate reads only this brief and the repository. For implementation, fill 
 
 ```markdown
 ## Context
-The project and the part of it this task touches. What the user wants and why.
+The user's goal in their own words, and what a good result looks like to them.
+The project and the part of it this task touches.
 Relevant files, commands, docs, and findings so far, with paths.
 Decisions already made with the user, which the delegate must follow.
 
@@ -27,12 +28,20 @@ Checkable conditions that together mean the task is complete. The delegate must 
 What the final answer must contain, in this order.
 ```
 
+## Every report
+
+Ask for these in every brief, in this order around the task type's own contents:
+
+- **Outcome first.** The report opens with the answer, the outcome, or the most severe finding; the task type's contents follow. For bulky supporting material (full logs, large tables, research notes), give a delegate that may write files an output path in the brief, and have it report the path.
+- **Departures from the brief.** Where the delegate did something other than the brief says, and why; "none" if it followed the brief.
+- **Lessons.** What blocked the delegate or cost it real time, what it tried, what worked, and what the next person working here should know, one line each; "none" if nothing did.
+
 ## Definition of done by task type
 
 Each condition must be one the delegate can check and you can recheck. "The code works" and "the review is thorough" fail that test; "`uv run pytest tests/test_x.py` passes" and "every changed file reviewed" pass it.
 
 - **Implementation.** The behaviour to achieve, stated as observable results; the commands that must pass (tests, lint, build) with their exact invocation; the new tests that must exist and what each one checks; no changes outside scope.
-- **Code or design review.** What is under review (diff range, files, design doc) and every item that must be covered; the criteria to judge against (correctness, the spec, project conventions, the stated alternatives); each finding carries evidence (file and line, or a reproduction) and a severity; a covered item with no findings is reported as such.
+- **Code or design review.** What is under review (diff range, files, design doc) and every item that must be covered; the criteria to judge against (correctness, the spec, project conventions, the stated alternatives); each finding carries evidence (file and line, or a reproduction) and a severity; every finding the delegate can prove is reported, not only the first; a covered item with no findings is reported as such.
 - **Diagnosis.** The symptom and how to reproduce it; done means a cause supported by evidence (a failing check that the proposed fix turns passing, a log line, a code path), or a list of the hypotheses ruled out and the evidence for each when the cause is not found.
 - **Research.** The exact questions to answer; each answer cites a primary source (official docs, source code, a reproduction you ran); anything unverified is labelled unknown.
 
