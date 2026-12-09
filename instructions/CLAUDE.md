@@ -98,7 +98,7 @@ Future sessions start without this conversation. Record what future work would o
 - Non-obvious findings: bug causes, tool gotchas, approaches that looked right but failed, with the evidence. In `docs/lessons.md`.
 - Workarounds, TODOs, and debt future work needs to know about: why they exist, their risks, and what removes them. In `docs/debt.md`.
 
-Use the project's existing records where it has them. Make sure the project's agent instructions (AGENTS.md, CLAUDE.md) point to each record file and say when to read it. If you cannot write files, or editing this repository is outside the task, put the record in your report.
+Use the project's existing records where it has them. If you cannot write files, or editing this repository is outside the task, put the record in your report.
 
 Date each record and mark what is unverified. Correct stale records and mark superseded decisions. Skip routine details and what the code or existing docs already show.
 
