@@ -1,6 +1,6 @@
 # Harness Manifest
 
-Last updated: 2026-12-07
+Last updated: 2026-12-09
 
 ## Local Skills
 
@@ -86,6 +86,12 @@ Retired on 2026-10-24 because current Codex tool instructions and the `agents-ma
 On 2026-11-20 the harness copy of `code-reviewer.toml` was replaced with the installed `~/.codex/agents/code-reviewer.toml` (edited 2026-09-05), which adds a Simplicity review axis and drops the pinned `model`. The earlier harness version is in the initial commit `178d9da`.
 
 `architect`, `bug-reproducer`, `docs-maintainer`, `docs-researcher`, `product-designer`, and `security-auditor` were archived to `archive/retired-2026-11-20/agents/` on 2026-11-20. The user confirmed they were outdated and unused; none of them was installed in `~/.codex/agents`.
+
+## Global Instructions
+
+`instructions/CLAUDE.md` and `instructions/AGENTS.md` are the sources of `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`; copy them after every edit and keep the two identical except for agent-specific lines.
+
+- 2026-12-09: Project Knowledge was rewritten because the earlier text ("choose a location and format") gave no trigger and no fixed place, so records scattered or were never written. Agents now record decisions, lessons, and debt as soon as they are clear, in `docs/decisions.md`, `docs/lessons.md`, and `docs/debt.md` unless the project already has records, and make the project's AGENTS.md or CLAUDE.md point to them. A delegate that cannot or should not edit the repository puts the record in its report, which the `teams` lead keeps. The user ruled out any rule that has agents propose edits to the global instructions. A Codex review shaped the final wording: a write-scope condition for repositories the task does not cover, a significance test instead of "made with me" or "cost real effort", and superseded decisions marked rather than deleted. Reconsider if the three files sprawl or agents skip the pointer.
 
 ## Portability Notes
 

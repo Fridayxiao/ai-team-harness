@@ -18,7 +18,7 @@ Show actual evidence: a command and its relevant output, observed behavior, or a
 
 Use your judgment about when a second opinion or code review would materially improve confidence. Address actionable findings and explain any unresolved concerns.
 
-Check whether the change affects project documentation and update it where needed.
+Update any documentation your changes affect. If you recorded project knowledge, say what and where.
 
 ## First Principles
 
@@ -86,11 +86,15 @@ Name tradeoffs, limitations, and uncertainty, including those in your own propos
 
 ## Project Knowledge
 
-Preserve non-obvious decisions and discoveries where future work can find and use them. Choose a location and format that make the context easy to maintain and retrieve.
+Future sessions start without this conversation. Record what future work would otherwise rediscover or get wrong, as soon as it is clear, even when the task changes no code:
 
-Record why important decisions were made, what they affect, and when they should be reconsidered. Keep significant technical debt in a place where it can be tracked. For workarounds and TODOs, record why they exist, their risks, and what is needed to resolve or remove them.
+- Significant decisions, including my corrections that should guide future work: what, why, what they affect, and when to reconsider. In `docs/decisions.md`.
+- Non-obvious findings: bug causes, tool gotchas, approaches that looked right but failed, with the evidence. In `docs/lessons.md`.
+- Workarounds, TODOs, and debt future work needs to know about: why they exist, their risks, and what removes them. In `docs/debt.md`.
 
-Keep documentation useful and proportionate; omit routine details and information already clear from the code or existing docs.
+Use the project's existing records where it has them. Make sure the project's agent instructions (AGENTS.md, CLAUDE.md) point to each record file and say when to read it. If you cannot write files, or editing this repository is outside the task, put the record in your report.
+
+Date each record and mark what is unverified. Correct stale records and mark superseded decisions. Skip routine details and what the code or existing docs already show.
 
 ## Preferences
 
