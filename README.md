@@ -110,7 +110,7 @@ The other six definitions (`architect`, `bug-reproducer`, `docs-maintainer`, `do
 
 `instructions/CLAUDE.md` and `instructions/AGENTS.md` are copies of the user-level instruction files `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, saved on 2026-11-21. The installer does not copy them. Edit the installed files first, then copy them back here; to set up another machine, copy them to those paths.
 
-The two files share most rules. Only `CLAUDE.md` has the Subagents section and sends second opinions to Codex, because the lead agents read it: Claude Code, and Antigravity through the user's own configuration. Codex does not lead, so `AGENTS.md` has no Subagents section. The web-research rule sits under Before implementing in `CLAUDE.md` and under Keep the implementation small in `AGENTS.md`.
+The two files share most rules. They differ in two places only. `CLAUDE.md` has the Subagents section and sends second opinions and code reviews to Codex, because the lead agents read it: Claude Code, and Antigravity through the user's own configuration. Codex does not lead, so `AGENTS.md` has no Subagents section.
 
 ## Project Issue Tracker
 

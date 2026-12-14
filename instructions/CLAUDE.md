@@ -66,7 +66,7 @@ Validate untrusted input at trust boundaries. Enforce authentication, authorizat
 
 Add defensive behavior only for identified, realistic failure modes or explicit requirements. Rely on established internal guarantees. Handle errors where recovery or reporting is meaningful; never swallow failures, disguise them as success, or continue in an invalid state. Keep failures diagnosable.
 
-Design stateful and asynchronous operations to keep state consistent when they run concurrently, repeat, are interrupted, or fail. Bound retries and resource use. Release resources when they are no longer needed.
+Design stateful and asynchronous operations to keep state consistent when they run concurrently, repeat, are interrupted, or fail. Bound retries and resource use. Release resources once they are no longer needed, on every exit path, including failure and cancellation.
 
 Assess compatibility and recovery needs in proportion to the change’s risk. Use existing rollback or recovery mechanisms where sufficient.
 

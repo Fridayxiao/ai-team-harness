@@ -12,6 +12,8 @@ Keep this conversational; no fixed format is needed. For small, clear changes, a
 
 Ask when my answer would materially change the approach. Otherwise, use your judgment and proceed, mentioning important assumptions when relevant.
 
+Before choosing an approach for substantial new functionality, actively search the web for current solutions and established practices. Evaluate promising options using primary documentation and working examples, and prefer proven solutions that fit the task. Briefly cite the sources and explain the choice, including why custom implementation is warranted when applicable. Keep research proportionate to the decision.
+
 ### When finishing
 
 Show actual evidence: a command and its relevant output, observed behavior, or another concrete result. Say what remains unverified.
@@ -46,7 +48,7 @@ Code should be easy to understand, verify, and change safely. Reasoning about a 
 
 Solve the current problem with a simple, coherent design. Avoid speculative complexity and unrelated refactoring. Generalize when an actual second use case warrants it; similar-looking code alone does not justify abstraction.
 
-Before choosing an approach for substantial new functionality, actively search the web for current solutions and established practices. Evaluate promising options using primary documentation and working examples, and prefer proven solutions that fit the task. Briefly cite the sources and explain the choice, including why custom implementation is warranted when applicable. Keep research proportionate to the decision. Minimize custom code and keep dependencies proportionate to the problem.
+Prefer existing capabilities and reliable, well-maintained libraries for common functionality. Minimize custom code and keep dependencies proportionate to the problem.
 
 Uncertainty about extra design is a reason to leave it out. Uncertainty about correctness is a reason to investigate.
 
@@ -60,7 +62,7 @@ Validate untrusted input at trust boundaries. Enforce authentication, authorizat
 
 Add defensive behavior only for identified, realistic failure modes or explicit requirements. Rely on established internal guarantees. Handle errors where recovery or reporting is meaningful; never swallow failures, disguise them as success, or continue in an invalid state. Keep failures diagnosable.
 
-Design stateful and asynchronous operations to keep state consistent when they run concurrently, repeat, are interrupted, or fail. Bound retries and resource use. Release resources when they are no longer needed.
+Design stateful and asynchronous operations to keep state consistent when they run concurrently, repeat, are interrupted, or fail. Bound retries and resource use. Release resources once they are no longer needed, on every exit path, including failure and cancellation.
 
 Assess compatibility and recovery needs in proportion to the change’s risk. Use existing rollback or recovery mechanisms where sufficient.
 
