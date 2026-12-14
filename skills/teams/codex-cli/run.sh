@@ -75,8 +75,8 @@ fi
 case $level in
   '') ;;
   normal) model=gpt-6.2-sol effort=high ;;
-  hard) model=gpt-6.2-astra effort=high ;;
-  hardest) model=gpt-6.2-astra effort=max ;;
+  hard) model=gpt-6.3-astra effort=high ;;
+  hardest) model=gpt-6.3-astra effort=max ;;
   *) usage ;;
 esac
 case $speed in

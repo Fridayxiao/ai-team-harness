@@ -64,8 +64,8 @@ When T3 Code's `delegate_task` tool is available, T3's own orchestration instruc
 | Delegate | `providerInstanceId` | Level | `model` | `options` |
 |---|---|---|---|---|
 | Codex | `codex` | normal (default) | `gpt-6.2-sol` | `{"reasoningEffort": "high", "serviceTier": "default"}` |
-| | | hard | `gpt-6.2-astra` | `{"reasoningEffort": "high", "serviceTier": "default"}` |
-| | | hardest | `gpt-6.2-astra` | `{"reasoningEffort": "max", "serviceTier": "default"}` |
+| | | hard | `gpt-6.3-astra` | `{"reasoningEffort": "high", "serviceTier": "default"}` |
+| | | hardest | `gpt-6.3-astra` | `{"reasoningEffort": "max", "serviceTier": "default"}` |
 | Claude | `claudeAgent` | | `claude-opus-5-5` | `{"effort": "high"}` |
 | Gemini | `antigravity` | | `gemini-4-neon` | `{"thought_level": "high"}` |
 
