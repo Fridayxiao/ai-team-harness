@@ -18,7 +18,7 @@ The user's division of work, kept rough for now:
 Prefer handing anything except writing to Codex, as you would hand it to a subagent; this is a preference, not a rule. Decide case by case whether to hand off implementation; small edits are usually faster to make yourself. When you want another view on architecture, writing, or an idea, ask one of the other two.
 
 - **Design reviewer.** Design decisions belong to the user and you. Once you have a candidate design, ask a delegate on a different model from yours (read-only) to critique it and propose alternatives, then bring its advice to the user before the decision is final.
-- **Code reviewer.** Use Codex for the review the user requires before a commit.
+- **Code reviewer.** When you want a code review, use Codex.
 
 Delegates replace fresh subagents, including those another skill's steps call for: give the delegate the prompt you would have given the subagent, and run several in parallel where the skill fans out. Parallel read-only work is fine; let one delegate at a time write in a checkout.
 
