@@ -17,6 +17,7 @@ expected_skills=(
   "skills/codebase-design"
   "skills/design-taste-frontend"
   "skills/diagnosing-bugs"
+  "skills/engineering"
   "skills/domain-modeling"
   "skills/emil-design-eng"
   "skills/grilling"
