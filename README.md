@@ -84,7 +84,7 @@ git diff                            # review what upstream changed
 
 The sync script fetches every repository before changing anything, so a network failure leaves the harness untouched. It prints each skill it updated and rewrites the commits in `upstream-skills.tsv`. If upstream deleted or moved a skill, the script leaves that skill in place, reports it, and exits 1; archive it or fix its path in `upstream-skills.tsv` by hand. Upstream frontmatter and `agents/openai.yaml` are never edited locally, so invocation policy is whatever upstream ships.
 
-The photographs bundled with `design-taste-frontend` (jpg, jpeg, webp; about 21 MB) are git-ignored. After cloning the harness, run `./scripts/sync-upstream-skills.sh` before installing; `verify-harness.sh` fails until the photographs are present. The sync fetches each repository's latest commit, so on a fresh clone the skills may move past the commits recorded in `upstream-skills.tsv`; review `git diff` as usual.
+The photographs bundled with `design-taste-frontend` (jpg, jpeg, webp; about 79 MB) are git-ignored. After cloning the harness, run `./scripts/sync-upstream-skills.sh` before installing; `verify-harness.sh` fails until the photographs are present. The sync fetches each repository's latest commit, so on a fresh clone the skills may move past the commits recorded in `upstream-skills.tsv`; review `git diff` as usual.
 
 ### Archived workflow skills
 
