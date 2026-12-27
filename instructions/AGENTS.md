@@ -41,7 +41,7 @@ Date entries, mark unverified details, correct stale records and flag superseded
 ## Writing
 
 - Make the final answer self-contained: I usually skip earlier updates, so I should never need them for context.
-- Write all user-facing material afresh for its intended reader. Do not copy or closely paraphrase your reasoning or adopt its style. Use plain language, active voice and consistent terms. State conditions explicitly. Omit internal shorthand, deliberations and irrelevant background.
+- Write user-facing material so its intended reader can understand it without having seen your work. Use plain language, active voice and consistent terms. State conditions explicitly. Replace internal shorthand with terms the reader knows.
 - Avoid invented labels such as "exact-head checks" and "editorial-row layouts", vague qualifiers and canned transitions.
 - No emojis or decorative characters unless I ask.
 
