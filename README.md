@@ -27,12 +27,14 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 |---|---|---|
 | `animation-vocabulary` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/animation-vocabulary` |  |
 | `benchmark-checklist` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/benchmark-checklist` |  |
+| `choreograph` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/choreograph` |  |
 | `code-review` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/code-review` |  |
 | `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` |  |
 | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `skills/taste-skill` |  |
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` |  |
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` |  |
 | `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/emil-design-eng` |  |
+| `gestures` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/gestures` |  |
 | `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/grill-with-docs` |  |
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` |  |
 | `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/handoff` |  |
@@ -40,7 +42,9 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `i-learn` | Local | Explicit-only learning mode for AI-assisted projects: prioritizes understanding architecture tradeoffs, internals, and debugging over shipping speed, with a cross-project archive under `~/.i-learn/`. |
 | `implement` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/implement` |  |
 | `implement-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/implement-spec` |  |
+| `improve-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/improve-animations` |  |
 | `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/improve-codebase-architecture` |  |
+| `pick-ui-library` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/pick-ui-library` |  |
 | `pr` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/pr` |  |
 | `pr-readiness` | Local | Pre-PR review and cleanup. |
 | `prototype` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/prototype` |  |
