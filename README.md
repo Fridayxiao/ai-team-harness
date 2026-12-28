@@ -34,6 +34,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` |  |
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` |  |
 | `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/emil-design-eng` |  |
+| `engineering` | Local | [Engineering rules](skills/engineering/SKILL.md) for design, implementation, data, security, recovery, testing and local Git commits. |
 | `gestures` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/gestures` |  |
 | `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/grill-with-docs` |  |
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/grilling` |  |

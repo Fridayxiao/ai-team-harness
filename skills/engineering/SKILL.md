@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Engineering rules for design, implementation, data, security, failure handling and testing. Use before designing, writing, changing or testing code, including small edits and bug fixes.
+description: Engineering rules for design, implementation, data, security, failure handling and testing. Use before designing, writing, changing or testing code, including small edits and bug fixes, and when preparing Git commits.
 ---
 
 # Engineering
@@ -28,3 +28,11 @@ Strongly prefer end-to-end (E2E) tests for complex behavior, using them alone wh
 When E2E tests cannot reliably expose or diagnose a failure, explain why and use a focused integration or unit test. Identify realistic failure modes and expected outcomes. Before implementing the behavior, write and run the test and confirm it fails for the expected reason.
 
 Each test must verify meaningful behavior, guard against a regression or enforce a contract. Avoid tests that merely mirror implementation details. Keep test scaffolding proportionate.
+
+## Git commits
+
+- **Timing.** When the user or repository instructions authorize local commits, commit each logical change as soon as it passes verification. Otherwise leave edits uncommitted. Pushing and rewriting history require separate authorization.
+- **Scope.** Give each commit one purpose so it can be reviewed, verified and reverted independently. Include the tests and documentation it needs. Split changes that could be accepted separately, keeping each intermediate version usable without later commits.
+- **Staging.** Inspect staged and unstaged changes first. Select only the paths or hunks in scope and preserve unrelated edits and their staging. If you cannot isolate the change safely, leave it uncommitted and explain why.
+- **Verification.** Review the exact diff to be committed. Run required pre-commit checks and test the affected behavior on that snapshot, especially when other edits could mask a failure. Resolve failures without bypassing hooks. If a required check remains blocked, report it and hold the commit.
+- **Message.** Follow the repository’s conventions. Otherwise use a concise imperative subject describing the change. Add a body when the motivation, tradeoffs or migration steps would be unclear from the subject.
