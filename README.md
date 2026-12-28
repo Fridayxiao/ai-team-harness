@@ -57,7 +57,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/setup-matt-pocock-skills` |  |
 | `sharpen` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/sharpen` |  |
 | `show-me` | [humanlayer/skills](https://github.com/humanlayer/skills) `plugins/show-me/skills/show-me` |  |
-| `sync-up` | Local | Splits long tasks into work mode and sync mode, with a `.sync/` record, so the user can follow and steer the work. |
+| `sync-up` | Local | [Checks in](skills/sync-up/SKILL.md) on request, at agreed milestones or commit counts, and when the user may want to steer the work. Carries important changes and open questions across updates. Independent, reversible work continues by default. |
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` |  |
 | `teach` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/teach` |  |
 | `teams` | Local | The lead agent (Claude or Gemini) delegates work to Codex, Claude, or Gemini through T3 Code's `delegate_task`, or to the Codex CLI outside T3 Code; explicit-only for Codex. |
