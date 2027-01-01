@@ -27,9 +27,12 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 |---|---|---|
 | `animation-vocabulary` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/animation-vocabulary` |  |
 | `benchmark-checklist` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/benchmark-checklist` |  |
+| `blast-radius` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/blast-radius` | Explicit-only. Where it says `arena`, use `teams`. |
 | `choreograph` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/choreograph` |  |
 | `code-review` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/code-review` |  |
 | `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design` |  |
+| `correct` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/correct` | Explicit-only. |
+| `create-verification-skill` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/create-verification-skill` | Explicit-only. Generates a `verify-<app>` skill inside a product repository. |
 | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `skills/taste-skill` |  |
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/diagnosing-bugs` |  |
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/domain-modeling` |  |
@@ -57,6 +60,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/setup-matt-pocock-skills` |  |
 | `sharpen` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/sharpen` |  |
 | `show-me` | [humanlayer/skills](https://github.com/humanlayer/skills) `plugins/show-me/skills/show-me` |  |
+| `statechart` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/statechart` | Explicit-only. 4.5 MB, 499 files. Checking a model needs `mise`, or an existing Java 11+ (`JAVA`) and `tla2tools.jar` (`TLA2TOOLS`). |
 | `sync-up` | Local | [Checks in](skills/sync-up/SKILL.md) on request, at agreed milestones or commit counts, and when the user may want to steer the work. Carries important changes and open questions across updates. Independent, reversible work continues by default. |
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/tdd` |  |
 | `teach` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/teach` |  |
@@ -65,6 +69,7 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-spec` |  |
 | `to-tickets` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/to-tickets` |  |
 | `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/triage` |  |
+| `typescript-best-practices` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/typescript-best-practices` | Explicit-only, but `engineering` tells agents to read it before writing TypeScript. |
 | `unslop` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/unslop` |  |
 | `wait-what` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` |  |
 | `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` |  |

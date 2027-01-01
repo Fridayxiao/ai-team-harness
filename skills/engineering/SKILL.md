@@ -13,6 +13,7 @@ Uncertainty about extra design is a reason to leave it out. Uncertainty about co
 - Verify assumptions that affect correctness. Check unfamiliar or uncertain API behavior against documentation or code. Base bug fixes on evidence of their cause. Measure performance before and after optimizing.
 - Solve the current problem with a simple design. Avoid unrelated changes. Generalize only when a second real use case warrants it. Check existing capabilities before adding dependencies. Prefer reliable, well-maintained libraries for common tasks. Minimize custom code and keep dependencies proportionate to the problem.
 - Aim for elegant architecture and code that reflect the domain. Preserve long-term design integrity when making local implementation choices. Let business goals and domain boundaries guide the architecture. Give modules clear responsibilities and small, stable interfaces. Keep related behavior together. Make each module easy to understand, verify and change independently, so that changes have limited, predictable effects. Limit dependencies and make their direction explicit. Avoid coupling layers through shared mutable state.
+- Before writing or changing TypeScript, read [`typescript-best-practices`](../typescript-best-practices/SKILL.md). Follow the project's conventions where they differ. The principle skills it names are not installed; skip them.
 - Make user interfaces accessible with clear feedback and recovery. Keep rendering efficient and asynchronous interactions responsive and predictable.
 
 ## Data, security and recovery
