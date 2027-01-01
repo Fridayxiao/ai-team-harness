@@ -19,6 +19,7 @@ Prefer handing anything except writing to Codex, as you would hand it to a subag
 
 - **Design reviewer.** Design decisions belong to the user and you. Once you have a candidate design, ask a delegate on a different model from yours (read-only) to critique it and propose alternatives, then bring its advice to the user before the decision is final.
 - **Code reviewer.** When you want a code review, use Codex.
+- **Adversarial reviewer.** When you want a change or design attacked rather than reviewed, ask a delegate, Codex by default, to break it. Have it keep repros in a scratch directory and report, for each finding, the exact command, its output, and the output the intent requires. For a design, that run is a prototype or a probe of the current code. No findings is a valid result. Rerun each command yourself and keep only the findings whose output shows the failure.
 
 Delegates replace fresh subagents, including those another skill's steps call for: give the delegate the prompt you would have given the subagent, and run several in parallel where the skill fans out. Parallel read-only work is fine; let one delegate at a time write in a checkout.
 
