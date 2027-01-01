@@ -41,7 +41,6 @@ expected_skills=(
   "skills/show-me"
   "skills/tdd"
   "skills/teach"
-  "skills/wait-what"
   "skills/unslop"
   "skills/sharpen"
   "skills/why"
@@ -84,6 +83,7 @@ expected_explicit_only_metadata=(
 )
 
 removed_skills=(
+  "skills/wait-what"
   "skills/codex"
   "skills/reuse-opportunity-review"
   "skills/review-animations"
@@ -104,6 +104,7 @@ removed_skills=(
 )
 
 expected_archived=(
+  "archive/retired-2027-01-01/skills/wait-what/SKILL.md"
   "archive/retired-2026-11-12/skills/reuse-opportunity-review/SKILL.md"
   "archive/retired-2026-11-12/skills/review-animations/SKILL.md"
   "archive/retired-2026-11-12/skills/codebase-advisor/SKILL.md"

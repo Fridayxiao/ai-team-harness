@@ -71,7 +71,6 @@ Every active skill and where it comes from. "Local" skills are maintained in thi
 | `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/triage` |  |
 | `typescript-best-practices` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/typescript-best-practices` | Explicit-only, but `engineering` tells agents to read it before writing TypeScript. |
 | `unslop` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/unslop` |  |
-| `wait-what` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/productivity/wait-what` |  |
 | `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/wayfinder` |  |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) `skills/web-design-guidelines` |  |
 | `why` | [backnotprop/pstack](https://github.com/backnotprop/pstack) `skills/why` |  |
@@ -93,6 +92,8 @@ The sync script fetches every repository before changing anything, so a network 
 The photographs bundled with `design-taste-frontend` (jpg, jpeg, webp; about 79 MB) are git-ignored. After cloning the harness, run `./scripts/sync-upstream-skills.sh` before installing; `verify-harness.sh` fails until the photographs are present. The sync fetches each repository's latest commit, so on a fresh clone the skills may move past the commits recorded in `upstream-skills.tsv`; review `git diff` as usual.
 
 ### Archived workflow skills
+
+`wait-what` was retired at the user's request on 2027-01-01 and archived under `archive/retired-2027-01-01/`. Asking for a clearer explanation in plain words does the same job.
 
 The local workflow skills `delivery-loop`, `idea2implement`, `improve`, `write-handoff`, `clarify-and-reuse`, and `verification-before-completion` were retired on 2026-08-25 because their responsibilities overlap Matt's composable engineering flow or repository-level instructions. They remain under `archive/retired-2026-08-25/` for reference and are not installed.
 

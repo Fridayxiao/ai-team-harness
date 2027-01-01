@@ -57,6 +57,8 @@ No aliases are retained. Keeping both names would duplicate trigger surfaces and
 
 ## Archived Workflow Skills
 
+`wait-what` (from `mattpocock/skills`, copy at `558baad`) was retired at the user's request on 2027-01-01 and is preserved under `archive/retired-2027-01-01/skills/`. In the same review of all installed skills, 33 of 52 had no recorded use. The user chose to keep the rest, including `animation-vocabulary`, `to-questionnaire`, and `triage`. Explicit calls in Codex may be undercounted.
+
 Retired at the user's request on 2026-11-12 and preserved under `archive/retired-2026-11-12/skills/`: `codebase-advisor` (local, derived from shadcn's `improve`), `consultation-brief` (local), `reuse-opportunity-review` (local; overlapped Matt's `retro`), and `review-animations` (`emilkowalski/skills@4061b67`; overlapped `emil-design-eng`).
 
 `agent-team` (local, Chinese-language team-composition rules with software, product, research, and scientific-research references) was never part of the harness; it lived only in `~/.agents/skills`. It was retired at the user's request on 2026-11-18 and moved to `~/.agents/skills-archive/retired-2026-11-18/agent-team/`. Its members were meant to be Codex runs, and the `codex` skill already covers briefing, definition of done, and verification; separate Codex sessions already isolate stages with different goals and context. If scientific-research collaboration (the user leads the research, agents act as discussion and critique partners) becomes a need, its `references/scientific-research.md` is the part worth reviving as a small skill.

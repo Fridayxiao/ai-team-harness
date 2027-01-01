@@ -21,6 +21,7 @@ retired_skills=(
   "reuse-opportunity-review"
   "review-animations"
   "verification-before-completion"
+  "wait-what"
   "write-handoff"
 )
 
@@ -32,6 +33,8 @@ for skill_name in "${retired_skills[@]}"; do
     archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-11-12"
   elif [ "$skill_name" = "codex" ]; then
     archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-12-01"
+  elif [ "$skill_name" = "wait-what" ]; then
+    archive_root="$SKILLS_ARCHIVE_HOME/retired-2027-01-01"
   elif [ "$skill_name" = "agent-groupchat" ]; then
     archive_root="$SKILLS_ARCHIVE_HOME/retired-2026-10-24"
   fi
